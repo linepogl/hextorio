@@ -1,0 +1,1562 @@
+/* ==========================================================================
+           Global Architecture and Workspace Reset Layout
+           ========================================================================== */
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #2e3440; /* Dark slate theme background */
+	color: #d8dee9;
+	font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+	overflow: hidden;
+	user-select: none;
+}
+
+#app-container {
+	position: relative;
+	width: 100vw;
+	height: 100vw;
+	max-width: 800px;
+	max-height: 800px;
+	margin: 0 auto;
+}
+
+/* Main HUD */
+.hud {
+	position: absolute;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 9001;
+	background: rgba(46, 52, 64, 0.85);
+	backdrop-filter: blur(8px);
+	border: 2px solid #4c566a;
+	border-radius: 20px;
+	padding: 8px 16px;
+	font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+	font-weight: bold;
+	font-size: 18px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.economy-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 18px;
+	font-weight: bold;
+}
+
+.economy-hud {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	padding: 0 16px 0 8px;
+}
+
+.technology-hud {
+	display: flex;
+	align-items: center;
+	padding: 0 8px 0 24px;
+	border-left: 1px solid #4c566a;
+}
+
+.economy-item span {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1;
+}
+
+.economy-item.energy {
+	color: #f6bb42;
+}
+
+.economy-item.knowledge {
+	color: #37bc9b;
+}
+
+/* Technology Tree View Button */
+.tech-tree-button {
+	background: rgba(46, 52, 64, 0.85);
+	backdrop-filter: blur(8px);
+	border: 2px solid #4c566a;
+	border-top-width: 0;
+	border-radius: 0 0 12px 12px;
+	padding: 4px 12px 4px 12px;
+	cursor: pointer;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+	transition: all 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	flex-shrink: 0;
+	gap: 0;
+	color: #88c0d0;
+	position: relative;
+	order: 2;
+}
+
+.tech-tree-button:hover {
+	background: #3d6a73;
+	border-color: #5e81ac;
+	color: #88c0d0;
+}
+
+.tech-tree-button:active {
+	background: rgba(46, 52, 64, 1);
+	border-color: #88c0d0;
+}
+.tech-tree-button .tech-counter {
+	display: none;
+}
+
+/* Technology HUD Button - Inside main HUD */
+.tech-tree-btn {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	color: #6bb8d4;
+	position: relative;
+	font-size: 18px;
+	font-weight: bold;
+	transition: color 0.2s ease;
+}
+
+.tech-tree-btn:hover {
+	color: #8ec8de;
+}
+
+.tech-tree-btn .tech-counter {
+	font-size: 18px;
+	margin-left: 2px;
+}
+
+.tech-tree-btn.researching {
+	color: #bf616a;
+}
+
+.research-drawer {
+	position: absolute;
+	top: 60px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 9000;
+	background: rgba(46, 52, 64, 0.85);
+	border: 2px solid #4c566a;
+	border-top: 0;
+	border-radius: 0 0 12px 12px;
+	padding: 2px 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	min-width: 200px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+	overflow: hidden;
+}
+
+.research-drawer-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 4px 16px;
+	gap: 8px;
+	position: relative;
+	z-index: 1;
+}
+
+.research-drawer-progress-bar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+}
+
+.research-drawer-progress-fill {
+	height: 100%;
+	background: #2e5f64;
+	transition: width 1s linear;
+}
+
+.research-drawer-label {
+	font-size: 12px;
+	font-weight: bold;
+	color: #6bb8d4;
+	text-align: center;
+	position: relative;
+	z-index: 1;
+	flex: 1;
+}
+
+.research-drawer-cancel-btn {
+	background: none;
+	border: none;
+	color: #d8dee9;
+	cursor: pointer;
+	padding: 3px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	transition: color 0.2s ease;
+	flex-shrink: 0;
+}
+
+.research-drawer-cancel-btn:hover {
+	color: #bf616a;
+}
+
+/* SVG Vector Engine Workspace Graphics */
+#game-board {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+/* ==========================================================================
+   Hexagonal Structural Color Layout Rules
+   ========================================================================== */
+.hex-cell {
+	fill: #3b4252;
+	stroke: #434c5e;
+	stroke-width: 2px;
+	transition:
+		fill 0.2s ease,
+		stroke 0.2s ease;
+	cursor: pointer;
+}
+.hex-cell:hover {
+	fill: #434c5e;
+	stroke: #4c566a;
+}
+
+.hex-cell-half {
+	fill: #242933; /* Dark muted perimeter borders */
+	stroke: #2e3440;
+	stroke-width: 1px;
+	pointer-events: none;
+}
+
+/* Contextual Factory Colored Module Themes */
+.hex-cell.generator {
+	fill: #224433;
+	stroke: #2e5c45;
+}
+.hex-cell.belt {
+	fill: #434c5e;
+	stroke: #4c566a;
+}
+.hex-cell.storage {
+	fill: #b89968;
+	stroke: #bfb0a0;
+}
+.hex-cell.reactor {
+	fill: #b48ead;
+	stroke: #c2a3bd;
+}
+.hex-cell.incinerator {
+	fill: #ebcb8b;
+	stroke: #f0d5a3;
+}
+.hex-cell.router {
+	fill: #5ca8b8;
+	stroke: #75bcc7;
+}
+.hex-cell.crane {
+	fill: #4a6f7a;
+	stroke: #5f8a8f;
+}
+.hex-cell.research {
+	fill: #4c5f8e;
+	stroke: #5e81ac;
+}
+
+.hex-cell.generator:hover {
+	fill: #2e5c45;
+	stroke: #3a7054;
+}
+.hex-cell.belt:hover {
+	fill: #4c566a;
+	stroke: #545e70;
+}
+.hex-cell.storage:hover {
+	fill: #c4a678;
+	stroke: #ccb8b0;
+}
+.hex-cell.reactor:hover {
+	fill: #c2a3bd;
+	stroke: #d0b5cb;
+}
+.hex-cell.incinerator:hover {
+	fill: #f0d5a3;
+	stroke: #f5dfb3;
+}
+.hex-cell.router:hover {
+	fill: #75bcc7;
+	stroke: #8ecdd6;
+}
+.hex-cell.crane:hover {
+	fill: #5f8a8f;
+	stroke: #7aa0a5;
+}
+.hex-cell.research:hover {
+	fill: #5e81ac;
+	stroke: #7099c4;
+}
+
+/* ==========================================================================
+   Resource Ball Assets and Core Logistics Animation Layers
+   ========================================================================== */
+.resource-ball {
+	cursor: pointer;
+	stroke: #2e3440;
+	stroke-width: 1.5px;
+	z-index: 5000;
+	/* Ensure transitions smooth out coordinate slides, scaling changes, and brightness shifts */
+	transition:
+		cx 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+		cy 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+		transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+		filter 0.15s ease;
+}
+
+/* Hover State: Scales the circle up from its origin center and highlights it */
+.resource-ball:hover {
+	filter: brightness(1.25) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+	transform: scale(1.25);
+}
+
+/* Ball Resource Tiers */
+.resource-ball.lvl-0 {
+	fill: #88c0d0;
+}
+.resource-ball.lvl-1 {
+	fill: #a3be8c;
+}
+.resource-ball.lvl-2 {
+	fill: #ebcb8b;
+}
+.resource-ball.lvl-3 {
+	fill: #d08770;
+}
+.resource-ball.lvl-4 {
+	fill: #b48ead;
+}
+
+/* --- Generator Spawn Animation --- */
+@keyframes ball-spawn-fade-in {
+	0% {
+		transform: scale(0);
+		opacity: 0;
+		filter: brightness(2);
+	}
+	60% {
+		filter: brightness(1);
+	}
+	100% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+.anim-ball-spawn {
+	animation: ball-spawn-fade-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* --- Reactor Imploding Fusion Assets --- */
+@keyframes ingredient-implode {
+	0% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+	100% {
+		transform: scale(0);
+		opacity: 0;
+	}
+}
+.anim-fuse-ingredient {
+	animation: ingredient-implode 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* --- Incinerator Burn Combustion Layer --- */
+@keyframes incinerate {
+	0% {
+		transform: scale(1);
+		opacity: 1;
+		filter: saturate(2) brightness(1.5);
+	}
+	100% {
+		transform: scale(1.4);
+		opacity: 0;
+		filter: saturate(0) brightness(3);
+	}
+}
+.anim-incinerate {
+	animation: incinerate 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* --- Combined Transfer & Absorption Animation --- */
+@keyframes absorb-shrink-fade {
+	0% {
+		r: 10px;
+		opacity: 1;
+		filter: brightness(1);
+	}
+	100% {
+		r: 0;
+		opacity: 0;
+		filter: brightness(0.3);
+	}
+}
+.anim-transfer-absorb {
+	/* The transition on cx/cy handles the movement (500ms total)
+       This animation handles the shrink/fade effect, delayed to start at 250ms (halfway through the 500ms transfer) */
+	animation: absorb-shrink-fade 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+	animation-delay: 0.25s;
+}
+
+/* --- Bulletproof Container Translation for Floating Text Popups --- */
+@keyframes float-up {
+	0% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(-30px);
+		opacity: 0;
+	}
+}
+.anim-float-up {
+	animation: float-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.float-up-text {
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	font-weight: 900;
+	font-size: 16px;
+	fill: #ffffff; /* High contrast crisp white numbers */
+	stroke: #2e3440; /* Dark canvas outline silhouette */
+	stroke-width: 3px;
+	paint-order: stroke fill;
+	text-anchor: middle;
+	dominant-baseline: middle;
+	pointer-events: none;
+}
+
+/* Storage hole indicator */
+.storage-hole {
+	pointer-events: none;
+	stroke: #1a1f2b;
+	stroke-width: 0.5px;
+}
+
+/* Visual overlay elements should not block clicks to hex cells */
+.research-count-text,
+.reactor-recipe-panel,
+.storage-hole,
+[id^="research-progress-"],
+[id^="research-count-"],
+[id^="build_"] {
+	pointer-events: none;
+}
+
+/* ==========================================================================
+   Factory Menu Title
+   ========================================================================== */
+.factory-menu-title {
+	color: #d8dee9;
+	font-weight: bold;
+	font-family: sans-serif;
+	font-size: 14px;
+	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.factory-menu-title svg {
+	width: 1.3em;
+	height: 1.3em;
+	flex-shrink: 0;
+}
+
+.factory-menu-header {
+	color: #d8dee9;
+	font-weight: bold;
+	font-family: sans-serif;
+	font-size: 14px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.factory-menu-header svg {
+	width: 1.3em;
+	height: 1.3em;
+	flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Modern Distributed Control Tray Sliders and Interactions
+   ========================================================================== */
+.tray {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 120px;
+	background: rgba(46, 52, 64, 0.94);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border-top: 3px solid #4c566a;
+	box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
+	z-index: 3000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 15px;
+	padding: 0 40px;
+	box-sizing: border-box;
+	transform: translateY(100%);
+	transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tray-action-btn {
+	height: 50px;
+	padding: 0 20px;
+	color: #ffffff;
+	border: none;
+	border-radius: 6px;
+	font-family: "Segoe UI", system-ui, sans-serif;
+	font-weight: bold;
+	font-size: 14px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+	transition:
+		background-color 0.2s ease,
+		transform 0.1s ease,
+		box-shadow 0.2s ease;
+}
+
+.tray-action-btn svg {
+	display: flex;
+	align-items: center;
+	vertical-align: middle;
+	flex-shrink: 0;
+	width: 1.3em;
+	height: 1.3em;
+}
+
+/* Upgrade Info Panel - Tooltip on Hover */
+.info-panel {
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-10px);
+	background: rgba(46, 52, 64, 0.95);
+	border: 2px solid #5e81ac;
+	border-radius: 8px;
+	padding: 12px;
+	min-width: 280px;
+	z-index: 5000;
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.2s,
+		visibility 0.2s;
+}
+
+.btn-build-generator:not(:disabled) {
+	background-color: #224433;
+}
+.btn-build-generator:hover:not(:disabled) {
+	background-color: #2e5c45;
+}
+
+.btn-build-belt:not(:disabled) {
+	background-color: #3b4252;
+}
+.btn-build-belt:hover:not(:disabled) {
+	background-color: #434c5e;
+}
+
+.btn-build-reactor:not(:disabled) {
+	background-color: #b48ead;
+}
+.btn-build-reactor:hover:not(:disabled) {
+	background-color: #c2a3bd;
+}
+
+.btn-build-storage:not(:disabled) {
+	background-color: #d4a574;
+}
+.btn-build-storage:hover:not(:disabled) {
+	background-color: #e0b589;
+}
+
+.btn-build-incinerator:not(:disabled) {
+	background-color: #ebcb8b;
+	color: #222222;
+}
+.btn-build-incinerator:hover:not(:disabled) {
+	background-color: #f0d5a3;
+}
+
+.btn-build-router:not(:disabled) {
+	background-color: #5ca8b8;
+}
+.btn-build-router:hover:not(:disabled) {
+	background-color: #75bcc7;
+}
+
+.btn-build-crane:not(:disabled) {
+	background-color: #4a6f7a;
+}
+.btn-build-crane:hover:not(:disabled) {
+	background-color: #5f8a8f;
+}
+
+.btn-utility-rotate:not(:disabled) {
+	background-color: #004d61;
+	font-size: 20px;
+	padding: 0 18px;
+}
+.btn-utility-rotate:hover:not(:disabled) {
+	background-color: #006680;
+}
+
+.btn-recipe-toggle:not(:disabled) {
+	background-color: #2e3440;
+	border: 1px solid #4c566a;
+}
+.btn-recipe-toggle.active:not(:disabled) {
+	background-color: #4c566a;
+	border-color: #5e81ac;
+}
+
+.btn-action-demolish {
+	position: relative;
+}
+.btn-action-demolish:not(:disabled) {
+	background-color: #bf616a;
+}
+.btn-action-demolish:hover:not(:disabled) {
+	background-color: #c9757f;
+}
+.btn-action-demolish .info-panel {
+	min-width: 140px;
+}
+.btn-action-demolish:hover .info-panel {
+	opacity: 1;
+	visibility: visible;
+}
+
+.tray-action-btn:hover:not(:disabled) {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+.tray-action-btn:active:not(:disabled) {
+	transform: translateY(1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+.tray-action-btn:disabled {
+	background-color: #a3a8af;
+	color: #5e6779;
+	cursor: not-allowed;
+	opacity: 1;
+}
+
+.tray-action-btn.incinerate:not(:disabled) {
+	background-color: #ebcb8b;
+	color: #222222;
+}
+
+.tray-divider {
+	width: 2px;
+	height: 40px;
+	background-color: #4c566a;
+	margin: 0 10px;
+}
+
+.router-directions-grid {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 6px;
+	padding: 0 10px;
+}
+
+.router-dir-btn {
+	width: 50px;
+	height: 50px;
+	padding: 0;
+	color: #ffffff;
+	border: 1px solid #4c566a;
+	border-radius: 4px;
+	font-family: "Segoe UI", system-ui, sans-serif;
+	font-weight: bold;
+	font-size: 14px;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		transform 0.1s ease,
+		box-shadow 0.2s ease;
+	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.router-dir-btn-active {
+	background-color: #5ca8b8;
+	border-color: #75bcc7;
+}
+
+.router-dir-btn-active:hover {
+	background-color: #6bb8c4;
+	border-color: #7fc9d2;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.router-dir-btn-active:active {
+	transform: translateY(1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.router-dir-btn-inactive {
+	background-color: #3b4252;
+	border-color: #434c5e;
+	opacity: 0.6;
+}
+
+.router-dir-btn-inactive:hover {
+	background-color: #434c5e;
+	border-color: #4c566a;
+	opacity: 0.8;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.router-dir-btn-inactive:active {
+	transform: translateY(1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.spacer-right {
+	margin-left: auto;
+}
+
+/* ==========================================================================
+   Active Hex Cell Selection Ring
+   ========================================================================== */
+/* This class will be toggled on the active cell element dynamically by game.ts */
+.hex-cell.selected {
+	stroke: #ffffff;
+	stroke-width: 3px;
+	stroke-dasharray: 8, 4;
+	stroke-dashoffset: 0;
+	animation: dash-animation 1s linear infinite;
+	z-index: 2000; /* Layers the selection ring sharply above neighbor edges */
+}
+
+/* When selected during construction or demolition, white border takes precedence */
+.hex-cell.selected:hover,
+.hex-cell.selected.under-construction,
+.hex-cell.selected.under-demolition {
+	stroke: #ffffff;
+}
+
+/* ==========================================================================
+   Under Construction Visual Modifiers
+   ========================================================================== */
+.hex-cell.under-construction {
+	fill: #1a1f2b;
+	stroke: #ebcb8b;
+	stroke-width: 3px;
+	stroke-dasharray: 8, 4;
+	stroke-dashoffset: 0;
+	animation: dash-animation 1s linear infinite;
+}
+
+@keyframes dash-animation {
+	to {
+		stroke-dashoffset: 12;
+	}
+}
+
+/* ==========================================================================
+   Under Demolition Visual Modifiers
+   ========================================================================== */
+.hex-cell.under-demolition {
+	fill: #1a1f2b;
+	stroke: #bf616a;
+	stroke-width: 3px;
+	stroke-dasharray: 8, 4;
+	stroke-dashoffset: 0;
+	animation: dash-animation 1s linear infinite;
+}
+
+/* ==========================================================================
+   Factory Level Star Indicator Panels
+   ========================================================================== */
+.cell-stars {
+	font-family: "Segoe UI", system-ui, sans-serif;
+	font-weight: bold;
+	font-size: 10px;
+	letter-spacing: -2px;
+	text-anchor: middle;
+	dominant-baseline: middle;
+	pointer-events: none;
+	opacity: 0.85;
+}
+.cell-stars.generator {
+	fill: #5c803f;
+}
+.cell-stars.storage {
+	fill: #453a2d;
+}
+.cell-stars.belt {
+	fill: #152030;
+}
+.cell-stars.incinerator {
+	fill: #7a6349;
+}
+.cell-stars.research {
+	fill: #192a3c;
+}
+.cell-stars.crane {
+	fill: #24353a;
+}
+
+.cell-icon {
+	color: rgba(0, 0, 0, 0.8);
+	pointer-events: none;
+}
+.cell-icon.generator {
+	color: #a3be8c;
+}
+.cell-icon.incinerator {
+	color: #7a6349;
+}
+.cell-icon.research {
+	color: #192a3c;
+}
+.cell-icon.crane {
+	color: #24353a;
+}
+
+.cell-push-arrow {
+	fill: #bdbdbd;
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.cell-progress-bar-bg {
+	fill: #2e3440;
+	stroke: #4c566a;
+	stroke-width: 1px;
+	rx: 2px;
+	ry: 2px;
+	pointer-events: none;
+}
+.cell-progress-bar-fill {
+	fill: #a3be8c; /* Minty industrial green loading indicator */
+	rx: 2px;
+	ry: 2px;
+	pointer-events: none;
+	transition: width 1s linear;
+}
+
+.cell-progress-ring {
+	fill: none;
+	stroke: #1a1f2b;
+	stroke-width: 5px;
+	r: 13px;
+	pointer-events: none;
+	transition: stroke-dashoffset 1s linear;
+}
+.cell-progress-ring.generator {
+	stroke: #a3be8c;
+}
+.cell-progress-ring.incinerator {
+	stroke: #ff6b6b;
+}
+.cell-progress-ring.research {
+	stroke: #1cbac1;
+}
+
+/* Factory Statistics Display */
+.factory-stats {
+	color: #d8dee9;
+	font-size: 12px;
+	text-align: center;
+	margin: 0 10px;
+	flex-grow: 1;
+}
+
+/* Build Button Styles */
+.btn-build-research {
+	background-color: #4c5f8e;
+	color: #eceff4;
+}
+.btn-build-research:hover:not(:disabled) {
+	background-color: #5e81ac;
+}
+
+/* Build Info Panel - Tooltip on Hover */
+.build-info-panel {
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-10px);
+	background: rgba(46, 52, 64, 0.95);
+	border: 2px solid #5e81ac;
+	border-radius: 8px;
+	padding: 12px;
+	min-width: 200px;
+	z-index: 5000;
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.2s,
+		visibility 0.2s;
+}
+
+.tray-action-btn:hover .build-info-panel {
+	opacity: 1;
+	visibility: visible;
+}
+
+.build-info-panel-title {
+	color: #81a1c1;
+	font-weight: bold;
+	margin-bottom: 8px;
+	text-align: center;
+	font-size: 12px;
+}
+
+.build-info-panel-description {
+	color: #d8dee9;
+	text-align: center;
+	margin-bottom: 8px;
+	font-size: 11px;
+	font-style: italic;
+}
+
+.build-info-panel-cost {
+	color: #ebcb8b;
+	text-align: center;
+	margin-bottom: 10px;
+	font-weight: bold;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.build-info-panel-cost svg {
+	width: 1.3em;
+	height: 1.3em;
+}
+
+.build-info-panel-cost.unaffordable {
+	color: #bf616a;
+}
+
+.build-info-panel-specs {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 11px;
+	color: #d8dee9;
+}
+
+.build-info-spec-column {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 11px;
+	color: #d8dee9;
+}
+
+.build-info-spec-row {
+	display: flex;
+	justify-content: space-between;
+}
+
+/* Custom Palette for the Level Upgrade Button */
+.btn-action-upgrade {
+	background-color: #5e81ac; /* Deep frosty blue */
+}
+.btn-action-upgrade:hover {
+	background-color: #81a1c1;
+}
+.btn-action-upgrade:disabled {
+	background-color: #4c566a;
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+/* Upgrade Icon Button - Simple Icon Only */
+.upgrade-icon-btn {
+	background: none;
+	border-radius: 5px;
+	padding: 5px 5px 4px 5px;
+	margin: 0 0 0 -2px;
+	cursor: pointer;
+	display: inline;
+	position: relative;
+	vertical-align: -0.125em;
+}
+
+.upgrade-icon-btn:not(:disabled) {
+	border: 1px #a3be8c solid;
+	color: #a3be8c;
+}
+
+.upgrade-icon-btn:not(:disabled):hover {
+	background: rgb(78 83 97 / 0.95);
+	transform: translateY(-2px);
+}
+
+.upgrade-icon-btn:not(:disabled):active {
+	transform: translateY(0);
+}
+
+.upgrade-icon-btn:disabled {
+	border: 1px #bf616a solid;
+	color: #bf616a;
+	cursor: not-allowed;
+}
+.upgrade-icon-btn:disabled:hover {
+	background: rgb(42 45 53 / 0.95);
+	border: 1px #bf616a solid;
+}
+
+.upgrade-icon-btn:hover .info-panel {
+	opacity: 1;
+	visibility: visible;
+}
+
+.tray .factory-level {
+	color: #ebcb8b;
+	white-space: nowrap;
+	position: relative;
+	background: transparent;
+	border: 1px transparent solid;
+	border-radius: 8px;
+	font-weight: bold;
+	font-family: sans-serif;
+	font-size: 14px;
+}
+
+.tray button.factory-level {
+	padding: 8px;
+	cursor: pointer;
+}
+
+.tray button.factory-level:not(:disabled):hover {
+	border: 1px #a3be8c solid;
+}
+.tray button.factory-level:not(:disabled) .upgrade-icon {
+	color: #a3be8c;
+}
+.tray button.factory-level:disabled:hover {
+	border: 1px #bf616a solid;
+}
+.tray button.factory-level:disabled .upgrade-icon {
+	color: #bf616a;
+}
+
+.tray .factory-level:hover:not(:disabled) {
+	position: relative;
+}
+
+.info-panel-title {
+	color: #81a1c1;
+	font-weight: bold;
+	margin-bottom: 8px;
+	text-align: center;
+	font-size: 12px;
+}
+
+.info-panel-cost {
+	color: #ebcb8b;
+	text-align: center;
+	margin-bottom: 10px;
+	font-weight: bold;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.info-panel-cost svg {
+	width: 1.3em;
+	height: 1.3em;
+}
+
+.info-panel-cost.unaffordable {
+	color: #bf616a;
+}
+
+.info-panel-specs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.upgrade-info-spec-column {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 11px;
+	color: #d8dee9;
+}
+
+.upgrade-info-spec-label {
+	color: #a3be8c;
+	font-weight: bold;
+	text-align: center;
+	font-size: 10px;
+	text-transform: uppercase;
+	padding-bottom: 4px;
+	border-bottom: 1px solid #4c566a;
+}
+
+.upgrade-info-spec-row {
+	display: flex;
+	justify-content: space-between;
+}
+
+.research-tech-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.tray-tech-btn {
+	background-color: #3b4252;
+	color: #d8dee9;
+	border: 2px solid #4c566a;
+	border-radius: 6px;
+	padding: 8px 12px;
+	font-size: 11px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.tray-tech-btn:hover {
+	background-color: #434c5e;
+	border-color: #5e81ac;
+}
+
+.tray-tech-btn.active {
+	background-color: #5e81ac;
+	border-color: #81a1c1;
+	color: #eceff4;
+	font-weight: bold;
+}
+
+.research-status {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 12px 0;
+	padding: 12px;
+	background-color: #3b4252;
+	border-radius: 6px;
+}
+
+.research-status-label {
+	color: #88c0d0;
+	font-weight: bold;
+	font-size: 12px;
+}
+
+.research-progress-bar {
+	width: 100%;
+	height: 12px;
+	background-color: #2e3440;
+	border-radius: 6px;
+	overflow: hidden;
+	border: 1px solid #4c566a;
+}
+
+.research-progress-fill {
+	height: 100%;
+	background: linear-gradient(90deg, #88c0d0, #a3be8c);
+	transition: width 0.3s ease;
+}
+
+.research-progress-text {
+	color: #d8dee9;
+	font-size: 10px;
+	text-align: center;
+}
+
+.research-accumulation {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.accumulation-bar {
+	width: 100%;
+	height: 6px;
+	background-color: #2e3440;
+	border-radius: 3px;
+	overflow: hidden;
+	border: 1px solid #4c566a;
+	min-width: 200px;
+}
+
+.accumulation-fill {
+	height: 100%;
+	background: linear-gradient(90deg, #a3be8c, #88c0d0);
+	transition: width 0.3s ease;
+}
+
+.research-ball-count {
+	color: #d8dee9;
+	font-size: 11px;
+	text-align: left;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.research-ball-count svg {
+	width: 0.9em;
+	height: 0.9em;
+	flex-shrink: 0;
+}
+
+.accumulation-text {
+	color: #d8dee9;
+	font-size: 10px;
+	text-align: center;
+}
+
+.research-awaiting {
+	color: #bf616a;
+	font-size: 11px;
+	text-align: center;
+}
+
+.btn-action-research {
+	background-color: #a3be8c;
+	color: #2e3440;
+}
+
+.btn-action-research:hover:not(:disabled) {
+	background-color: #b3cfa6;
+}
+
+.btn-action-research:disabled {
+	background-color: #4c566a;
+	color: #d8dee9;
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+.research-count-text {
+	font-size: 11px;
+	font-weight: bold;
+	fill: #88c0d0;
+}
+
+/* Research Modal Styles */
+.research-modal-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 8000;
+	background: rgba(0, 0, 0, 0.75);
+	backdrop-filter: blur(4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.research-modal {
+	position: absolute;
+	top: 40px;
+	bottom: 30px;
+	background: #2e3440;
+	border: 1px solid #4c566a;
+	border-radius: 8px;
+	padding: 24px;
+	width: 90vw;
+	overflow-y: auto;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.research-modal-close {
+	background: none;
+	border: none;
+	color: #d8dee9;
+	font-size: 24px;
+	cursor: pointer;
+	padding: 0;
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+	transition: background-color 0.2s;
+}
+
+.research-modal-close:hover {
+	background-color: #3b4252;
+	color: #ebcb8b;
+}
+
+.research-tree-container {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+}
+
+.tech-node-lines-svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.tech-dependency-line {
+	stroke: #5e81ac;
+	stroke-width: 3;
+	fill: none;
+	marker-end: url(#arrowhead);
+}
+
+.research-tree-row {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	flex-wrap: nowrap;
+	position: relative;
+	z-index: 1;
+}
+
+.tech-node {
+	width: 200px;
+	min-width: 200px;
+	height: 160px;
+	padding: 16px;
+	border-radius: 6px;
+	border: 1px solid #4c566a;
+	text-align: center;
+	font-size: 13px;
+	color: #d8dee9;
+	background: #3b4252;
+	transition: all 0.2s;
+	font-family: inherit;
+	font-weight: inherit;
+	cursor: default;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.tech-node.acquired {
+	background: #3a4544;
+	border-color: #3a4544;
+	color: #a3be8c;
+	cursor: default;
+}
+
+.tech-node.researching {
+	background: #8b4545;
+	border-color: #bf616a;
+	color: #d8dee9;
+	cursor: default;
+}
+
+.tech-node.available {
+	border-color: #88c0d0;
+	background: #5ca8b8;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.tech-node.available:hover:not(:disabled) {
+	border-color: #5e81ac;
+	background: #5e81ac;
+	transform: translateY(-2px);
+}
+
+.tech-node.available:active:not(:disabled) {
+	transform: translateY(1px);
+}
+
+.tech-node.available:disabled {
+	border-color: #3a4556;
+	background: #1a202c;
+	cursor: not-allowed;
+}
+
+.tech-node.locked {
+	background: #3b4252;
+	border-color: #3b4252;
+	color: #76859c;
+	cursor: default;
+}
+
+.research-modal-header {
+	position: sticky;
+	top: 0;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	margin-bottom: 24px;
+	z-index: 10;
+}
+
+.research-modal-title {
+	margin: 0;
+	font-size: 18px;
+	color: #d8dee9;
+}
+
+.research-modal-close {
+	background: none;
+	border: none;
+	color: #d8dee9;
+	font-size: 20px;
+	cursor: pointer;
+	padding: 0;
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: color 0.2s;
+}
+
+.research-modal-close:hover {
+	color: #88c0d0;
+}
+
+.icon {
+	justify-content: center;
+	align-items: center;
+}
+
+.tech-node-icon {
+	margin-bottom: 8px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.tech-node-name {
+	font-weight: bold;
+	margin-bottom: 8px;
+	white-space: nowrap;
+}
+
+.tech-node-specs {
+	font-size: 10px;
+	color: #d8dee9;
+	margin-bottom: 8px;
+	line-height: 1.3;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.tech-spec {
+	margin-bottom: 2px;
+}
+
+.tech-node-cost {
+	font-size: 11px;
+	color: #a3be8c;
+	background: rgba(43, 49, 57, 0.5);
+	padding: 4px 8px;
+	border-radius: 4px;
+	margin-top: 4px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: nowrap;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.tech-node-cost svg {
+	width: 0.9em;
+	height: 0.9em;
+	flex-shrink: 0;
+}
+
+.tech-node-badge {
+	margin-top: 6px;
+	font-size: 10px;
+	font-weight: bold;
+	color: #a3be8c;
+}
+
+.ball-level-0,
+.ball-level-1,
+.ball-level-2,
+.ball-level-3,
+.ball-level-4 {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.3em;
+}
+
+.ball-level-0 {
+	color: #88c0d0;
+}
+
+.ball-level-1 {
+	color: #a3be8c;
+}
+
+.ball-level-2 {
+	color: #ebcb8b;
+}
+
+.ball-level-3 {
+	color: #d08770;
+}
+
+.ball-level-4 {
+	color: #b48ead;
+}
