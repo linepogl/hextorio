@@ -1,0 +1,12 @@
+# Default ignored files
+/shelf/
+/httpRequests/
+/queries/
+/dataSources/
+
+/workspace.xml
+/dataSources.local.xml
+/php.xml
+/vcs.xml
+/modules.xml
+/hextorio.iml
