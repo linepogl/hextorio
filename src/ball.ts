@@ -1,7 +1,7 @@
 import { type JsonObject, tryNumber } from './_';
 import { playManualIncinerationSound } from './ambientMusic';
 import type { Slot } from './factories/_factory';
-import type { EconomyManager, GraphicsManager, HexCell } from './game';
+import type { EconomyManager, GraphicsManager } from './game';
 import { Icons } from './icons';
 
 export type BallId = string;

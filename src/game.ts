@@ -2,7 +2,7 @@
 
 import { tryArray, tryNumber, tryObject, tryString } from './_';
 import { initializeAmbientMusic, playManualIncinerationSound, playRotateSound } from './ambientMusic';
-import type { Ball, BallId, BallLevel, BallMove, BallMoveType } from './ball';
+import type { Ball, BallId, BallLevel, BallMove } from './ball';
 import { Factory, type FactoryType, isOrientable } from './factories/_factory';
 import { EmptyFactory } from './factories/EmptyFactory';
 import { GeneratorFactory } from './factories/GeneratorFactory';

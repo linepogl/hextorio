@@ -22,7 +22,3 @@ export function tryObject(input?: JsonValue): JsonObject | undefined {
 export function tryArray(input?: JsonValue): JsonArray | undefined {
 	return Array.isArray(input) ? (input as JsonArray) : undefined;
 }
-
-export function isDefined<T>(input?: T): input is T {
-	return undefined !== input;
-}

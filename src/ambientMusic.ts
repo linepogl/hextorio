@@ -51,7 +51,7 @@ const B5 = 987.77;
 const _C6 = 1046.5;
 
 let hexAudioContext: AudioContext | undefined;
-let hexMusicGain: GainNode | undefined;
+let _hexMusicGain: GainNode | undefined;
 let hexSoundGain: GainNode | undefined;
 
 function playNote(audioContext: AudioContext, gain: GainNode, frequency: number, startTime: number, duration: number): void {
@@ -142,7 +142,7 @@ export function initializeAmbientMusic(): void {
 
 	// Store reference for potential future control
 	hexAudioContext = audioContext;
-	hexMusicGain = musicGain;
+	_hexMusicGain = musicGain;
 	hexSoundGain = soundGain;
 }
 

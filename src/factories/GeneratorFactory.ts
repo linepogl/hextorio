@@ -1,6 +1,6 @@
 import { type JsonObject, tryNumber, tryObject } from '../_';
 import { Ball, type BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard, HexCell } from '../game';
+import type { EconomyManager, GraphicsManager, HexBoard } from '../game';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, Slot } from './_factory';
