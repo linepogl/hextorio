@@ -11,7 +11,6 @@ export class GeneratorFactory extends Factory {
 	public override readonly icon = Icons.generator;
 	public override readonly description = 'Produces level 0 balls';
 	public override readonly absorbsBalls = false;
-	public override readonly acceptsPushedBalls = false;
 	public override readonly requiredTech: TechnologyId = 'generator_lvl1';
 
 	public pushOrientation: number = 5;
@@ -55,16 +54,6 @@ export class GeneratorFactory extends Factory {
 		} else {
 			this.generationTimer = 0;
 		}
-	}
-
-	public override hasBallToPush(balls: Ball[]): boolean {
-		return balls.some(ball => !(ball as any).pulledThisTick);
-	}
-	public override getIncomingCapacity(_balls: Ball[], _cellId: string): number {
-		return 0;
-	}
-	public override canAcceptBall(_balls: Ball[], _movingBall: Ball, _cellId: string): boolean {
-		return false;
 	}
 
 	public override get upgradeCost(): number {

@@ -12,7 +12,6 @@ export class CraneFactory extends Factory {
 	public override readonly icon = Icons.crane;
 	public override readonly description = 'Pulls balls from one direction and pushes in another';
 	public override readonly absorbsBalls = false;
-	public override readonly acceptsPushedBalls = false;
 	public override readonly requiredTech: TechnologyId = 'crane_lvl1';
 
 	public pullOrientation: number = 2;
@@ -76,16 +75,6 @@ export class CraneFactory extends Factory {
 				}
 			}
 		}
-	}
-
-	public override hasBallToPush(balls: Ball[]): boolean {
-		return balls.some(ball => !(ball as any).pulledThisTick);
-	}
-	public override getIncomingCapacity(balls: Ball[], _cellId: string): number {
-		return Math.max(0, this.level - balls.length);
-	}
-	public override canAcceptBall(_balls: Ball[], _movingBall: Ball, _cellId: string): boolean {
-		return false;
 	}
 
 	public override get upgradeCost(): number {

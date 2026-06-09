@@ -24,7 +24,6 @@ export class EmptyFactory extends Factory {
 	public override readonly totalCost = 0;
 	public override readonly upgradeCost = +Infinity;
 	public override readonly absorbsBalls = false;
-	public override readonly acceptsPushedBalls = false;
 	public override readonly requiredTech: TechnologyId | null = null;
 
 	private timer: number = 0;
@@ -37,18 +36,6 @@ export class EmptyFactory extends Factory {
 	public override *getPushSlots(_ball: Ball): Iterable<Slot> {}
 	public override ensureSlots() {}
 	public override *calculateMoves(_board: HexBoard): Iterable<BallMove> {}
-
-	public override hasBallToPush(_balls: Ball[]): boolean {
-		return false;
-	}
-
-	public override getIncomingCapacity(_balls: Ball[], _cellId: string): number {
-		return 0;
-	}
-
-	public override canAcceptBall(_balls: Ball[], _movingBall: Ball, _cellId: string): boolean {
-		return false;
-	}
 
 	private static _factoryPrototypes?: Record<FactoryType, Factory>;
 	private static getFactoryPrototypes() {

@@ -11,7 +11,6 @@ export class RouterFactory extends Factory {
 	public override readonly icon = Icons.router;
 	public override readonly description = 'Routes balls to configurable directions';
 	public override readonly absorbsBalls = false;
-	public override readonly acceptsPushedBalls = true;
 	public override readonly requiredTech: TechnologyId = 'router_lvl1';
 
 	private static readonly UPGRADE_COSTS = [30, 800, 1000, 10000, 100000];
@@ -76,14 +75,6 @@ export class RouterFactory extends Factory {
 	private ballDirection: number = 5; // Direction for the last ball pushed
 	public activeDirections: boolean[] = [true, true, true, true, true, true]; // All directions active by default
 
-	public override hasBallToPush(balls: Ball[]): boolean {
-		return balls.some(ball => !(ball as any).pulledThisTick);
-	}
-
-	public override getIncomingCapacity(balls: Ball[], _cellId: string): number {
-		return balls.length === 0 ? 1 : 0;
-	}
-
 	public getBallDirection(): number {
 		return this.ballDirection;
 	}
@@ -91,10 +82,6 @@ export class RouterFactory extends Factory {
 	public toggleDirection(direction: number, graphics: GraphicsManager): void {
 		this.activeDirections[direction] = !this.activeDirections[direction];
 		graphics.renderSimulationOverlay();
-	}
-
-	public override canAcceptBall(balls: Ball[], _movingBall: Ball, _cellId: string): boolean {
-		return balls.length === 0;
 	}
 
 	// public override tick(_cellId: string, _economy: EconomyManager) {

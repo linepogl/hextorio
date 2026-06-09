@@ -13,3 +13,6 @@
 ## Workflow
 
 - Don't do any git operation unless explicitly asked
+- After each edit, please run the code quality tests and make sure that everything is correct:
+  1. `npm run code:fix`
+  2. `npm run code:check`

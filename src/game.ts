@@ -1304,6 +1304,6 @@ export class HexBoard implements EconomyManager, GraphicsManager {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+	// biome-ignore lint/suspicious/noExplicitAny: let's accept this one.
 	(window as any).gameBoard = new HexBoard('game-board', 'factory-menu');
-	(window as any).openResearchModal = openResearchModal;
 });

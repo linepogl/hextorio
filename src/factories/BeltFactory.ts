@@ -11,7 +11,6 @@ export class BeltFactory extends Factory {
 	public override readonly icon = Icons.belt;
 	public override readonly description = 'Moves balls in the direction it faces';
 	public override readonly absorbsBalls = false;
-	public override readonly acceptsPushedBalls = true;
 	public override readonly requiredTech: TechnologyId = 'belt_lvl1';
 
 	public pushOrientation: number = 5;
@@ -58,16 +57,6 @@ export class BeltFactory extends Factory {
 				}
 			}
 		}
-	}
-
-	public override hasBallToPush(balls: Ball[]): boolean {
-		return balls.some(ball => !(ball as any).pulledThisTick);
-	}
-	public override getIncomingCapacity(balls: Ball[], _cellId: string): number {
-		return Math.max(0, this.level - balls.length);
-	}
-	public override canAcceptBall(balls: Ball[], _movingBall: Ball, _cellId: string): boolean {
-		return balls.length < this.level;
 	}
 
 	public override get upgradeCost(): number {

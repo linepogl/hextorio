@@ -11,7 +11,6 @@ export class ResearchFactory extends Factory {
 	public override readonly icon = Icons.research;
 	public override readonly description = 'Researches balls to produce knowledge';
 	public override readonly absorbsBalls = false;
-	public override readonly acceptsPushedBalls = true;
 	public override readonly requiredTech: TechnologyId = 'research_center_lvl1';
 
 	private slot: Slot = new Slot(this);
@@ -79,18 +78,6 @@ export class ResearchFactory extends Factory {
 
 	public override get upgradeCost(): number {
 		return ResearchFactory.UPGRADE_COSTS[this.level] ?? +Infinity;
-	}
-
-	public override hasBallToPush(): boolean {
-		return false;
-	}
-
-	public override getIncomingCapacity(balls: Ball[], _cellId: string): number {
-		return balls.length >= 1 ? 0 : 1;
-	}
-
-	public override canAcceptBall(balls: Ball[], _movingBall: Ball, _cellId: string): boolean {
-		return balls.length === 0;
 	}
 
 	public override renderVisualOverlay(graphics: GraphicsManager): void {
