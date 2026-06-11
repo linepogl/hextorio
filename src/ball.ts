@@ -1,7 +1,8 @@
 import { type JsonObject, tryNumber } from './_';
 import { playManualIncinerationSound } from './ambientMusic';
+import type { Economy } from './economy';
 import type { Slot } from './factories/_factory';
-import type { EconomyManager, GraphicsManager } from './game';
+import type { Graphics } from './graphics';
 import { Icons } from './icons';
 
 export type BallId = string;
@@ -40,7 +41,7 @@ export class Ball {
 		}
 	}
 
-	public incinerateManually(economy: EconomyManager, graphics: GraphicsManager): void {
+	public incinerateManually(economy: Economy, graphics: Graphics): void {
 		if (this.slot.ball !== this) {
 			console.log(`Ball ${this.id} (${JSON.stringify(this.move?.type)}) was clicked but no longer exists in the simulation`);
 			return;

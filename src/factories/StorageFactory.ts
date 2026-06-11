@@ -2,7 +2,10 @@
 
 import { type JsonObject, tryArray, tryObject } from '../_';
 import type { Ball, BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard, HexCell } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
+import type { HexCell } from '../hexCell';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, Slot } from './_factory';
@@ -54,7 +57,7 @@ export class StorageFactory extends Factory {
 		return total;
 	}
 
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
+	public override renderVisualOverlay(graphics: Graphics): void {
 		const svgElement = graphics.svgElement;
 
 		graphics.renderCellStars(`cell_stars_${this.id}`, this.cell, this.level);
@@ -104,7 +107,7 @@ export class StorageFactory extends Factory {
 		}
 	}
 
-	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, graphics: Graphics): string {
 		const hasBalls = this.slots.some(slot => slot.ball !== null);
 		const requiredTech = `storage_lvl${this.level + 1}` as TechnologyId;
 		const currentCapacity = StorageFactory.CAPACITIES[this.level - 1];
@@ -126,7 +129,7 @@ export class StorageFactory extends Factory {
                 ${this.icon} Storage ${levelMarkup}
             </div>
             <div class="tray-divider"></div>
-            <button onclick="event.stopPropagation();window.gameBoard.incinerateBalls()" class="tray-action-btn incinerate" ${hasBalls ? '' : 'disabled'}>${Icons.incinerate} Incinerate Balls</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.incinerateBalls(window.game.economy,window.game.graphics)" class="tray-action-btn incinerate" ${hasBalls ? '' : 'disabled'}>${Icons.incinerate} Incinerate Balls</button>
             <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">${s}</div>
             <div class="spacer-right"></div>
             ${graphics.getFactoryDemolishButtonHTML(economy, this)}

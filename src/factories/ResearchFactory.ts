@@ -1,6 +1,8 @@
 import { type JsonObject, tryNumber, tryObject } from '../_';
 import type { Ball, BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, Slot } from './_factory';
@@ -51,7 +53,7 @@ export class ResearchFactory extends Factory {
 		}
 	}
 
-	public override tick(economy: EconomyManager, _graphics: GraphicsManager) {
+	public override tick(economy: Economy, _graphics: Graphics) {
 		this.justResearched = null;
 		if (null !== this.evictedSlot.ball) {
 			this.justResearched = this.evictedSlot.ball;
@@ -81,7 +83,7 @@ export class ResearchFactory extends Factory {
 		return ResearchFactory.UPGRADE_COSTS[this.level] ?? +Infinity;
 	}
 
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
+	public override renderVisualOverlay(graphics: Graphics): void {
 		graphics.renderCellIcon(`cell_icon_${this.id}`, this.cell, this.icon);
 		graphics.renderCellStars(`cell_stars_${this.id}`, this.cell, this.level);
 		graphics.renderCellProgressRing(`cell_progress_ring_${this.id}`, this.cell, this.researchTimer, this.researchDuration);
@@ -106,7 +108,7 @@ export class ResearchFactory extends Factory {
 		document.getElementById(`cell_progress_ring_${this.id}`)?.remove();
 	}
 
-	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, graphics: Graphics): string {
 		const requiredTech = `research_center_lvl${this.level + 1}` as TechnologyId;
 		const levelMarkup = graphics.getFactoryLevelHTML(economy, requiredTech, this, [
 			{

@@ -1,6 +1,8 @@
 import { type JsonObject, tryNumber, tryObject } from '../_';
 import { Ball, type BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, Slot } from './_factory';
@@ -13,7 +15,6 @@ export class GeneratorFactory extends Factory {
 	public override readonly absorbsBalls = false;
 	public override readonly requiredTech: TechnologyId = 'generator_lvl1';
 
-	public pushOrientation: number = 5;
 	private generationTimer: number = 0;
 
 	private static readonly UPGRADE_COSTS = [50, 50, 100, 200, 400];
@@ -35,7 +36,7 @@ export class GeneratorFactory extends Factory {
 	}
 	public override ensureSlots() {}
 
-	public *calculateMoves(_board: HexBoard): Iterable<BallMove> {
+	public override *calculateMoves(_board: HexBoard): Iterable<BallMove> {
 		if (this.generationTimer + 1 >= this.generationDuration) {
 			// Always propose a new ball. If the slot is emptied, it will be spawned
 			yield {
@@ -49,7 +50,7 @@ export class GeneratorFactory extends Factory {
 		}
 	}
 
-	public override tick(_economy: EconomyManager, _graphics: GraphicsManager) {
+	public override tick(_economy: Economy, _graphics: Graphics) {
 		if (null === this.slot.ball) {
 			this.generationTimer++;
 		} else {
@@ -69,7 +70,7 @@ export class GeneratorFactory extends Factory {
 		return total;
 	}
 
-	// public override tick(_cellId: string, _economy: EconomyManager) {
+	// public override tick(_cellId: string, _economy: Economy) {
 	// 	const requiredTicks = GeneratorFactory.GENERATION_DURATIONS[this.level - 1];
 	//
 	// 	if (this.nextTickBalls.length === 0) {
@@ -90,8 +91,7 @@ export class GeneratorFactory extends Factory {
 	 * EXTENDED OVERLAY DRAW ENGINE
 	 * Renders both the centered loading bar AND the star level panel layers
 	 */
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
-		graphics.renderCellPushOrientationArrow(`cell_push_arrow_${this.id}`, this.cell, this.pushOrientation);
+	public override renderVisualOverlay(graphics: Graphics): void {
 		graphics.renderCellStars(`cell_stars_${this.id}`, this.cell, this.level);
 		graphics.renderCellIcon(`cell_icon_${this.id}`, this.cell, this.icon);
 
@@ -106,14 +106,13 @@ export class GeneratorFactory extends Factory {
 		document.getElementById(`cell_progress_${this.id}`)?.remove();
 		document.getElementById(`cell_icon_${this.id}`)?.remove();
 		document.getElementById(`cell_stars_${this.id}`)?.remove();
-		document.getElementById(`cell_push_arrow_${this.id}`)?.remove();
 	}
 
 	/**
 	 * DYNAMIC GENERATOR CONTEXT INTERFACE
 	 * Generates custom text feedback and displays the contextual Level-up actions
 	 */
-	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, graphics: Graphics): string {
 		const requiredTech = `generator_lvl${this.level + 1}` as TechnologyId;
 		const currentSpeed = GeneratorFactory.GENERATION_DURATIONS[this.level - 1];
 		const nextSpeed = GeneratorFactory.GENERATION_DURATIONS[this.level];
@@ -135,8 +134,6 @@ export class GeneratorFactory extends Factory {
                 ${this.icon} Generator ${levelMarkup}
             </div>
             <div class="tray-divider"></div>
-            <button onclick="event.stopPropagation();window.gameBoard.rotateStructure(1)" title="Rotate Left" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
-            <button onclick="event.stopPropagation();window.gameBoard.rotateStructure(-1)" title="Rotate Right" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
             <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">${s}</div>
             <div class="spacer-right"></div>
             ${graphics.getFactoryDemolishButtonHTML(economy, this)}
@@ -147,7 +144,6 @@ export class GeneratorFactory extends Factory {
 		return {
 			...super.serialize(),
 			generationTimer: this.generationTimer,
-			pushOrientation: this.pushOrientation,
 			slot: this.slot.serialize(),
 		};
 	}
@@ -155,7 +151,6 @@ export class GeneratorFactory extends Factory {
 	public override load(data: JsonObject): void {
 		super.load(data);
 		this.generationTimer = tryNumber(data.generationTimer) ?? 0;
-		this.pushOrientation = tryNumber(data.pushOrientation) ?? 5;
 		this.slot.load(tryObject(data.slot) ?? {});
 	}
 }

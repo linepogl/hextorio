@@ -1,4 +1,5 @@
-import type { EconomyManager, GraphicsManager } from './game';
+import type { Economy } from './economy';
+import type { Graphics } from './graphics';
 import { Icons } from './icons';
 import { TECHNOLOGIES, type TechnologyId } from './technologies';
 
@@ -43,7 +44,7 @@ function getAvailableDependencies(techId: TechnologyId): TechnologyId[] {
 	return tech.requirements;
 }
 
-export function openResearchModal(economy: EconomyManager, graphics: GraphicsManager): void {
+export function openResearchModal(economy: Economy, graphics: Graphics): void {
 	// Prevent multiple modals
 	const existing = document.getElementById('research-modal-overlay');
 	if (existing) {
@@ -202,7 +203,7 @@ export function openResearchModal(economy: EconomyManager, graphics: GraphicsMan
 	refreshResearchModal(economy, graphics);
 }
 
-export function refreshResearchModal(economy: EconomyManager, graphics: GraphicsManager): void {
+export function refreshResearchModal(economy: Economy, graphics: Graphics): void {
 	const overlay = document.getElementById('research-modal-overlay');
 	if (!overlay) return;
 

@@ -1,6 +1,8 @@
 import { type JsonObject, tryNumber, tryObject } from '../_';
 import type { Ball, BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, Slot } from './_factory';
@@ -63,7 +65,7 @@ export class IncineratorFactory extends Factory {
 		return total;
 	}
 
-	public override tick(economy: EconomyManager, _graphics: GraphicsManager) {
+	public override tick(economy: Economy, _graphics: Graphics) {
 		this.justBurned = null;
 		if (null !== this.evictedSlot.ball) {
 			this.justBurned = this.evictedSlot.ball;
@@ -83,7 +85,7 @@ export class IncineratorFactory extends Factory {
 		}
 	}
 
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
+	public override renderVisualOverlay(graphics: Graphics): void {
 		graphics.renderCellIcon(`cell_icon_${this.id}`, this.cell, this.icon);
 		graphics.renderCellStars(`cell_stars_${this.id}`, this.cell, this.level);
 
@@ -107,7 +109,7 @@ export class IncineratorFactory extends Factory {
 		document.getElementById(`cell_progress_ring_${this.id}`)?.remove();
 	}
 
-	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, graphics: Graphics): string {
 		const currentTime = IncineratorFactory.INCINERATION_DURATIONS[this.level - 1];
 		const nextTime = IncineratorFactory.INCINERATION_DURATIONS[this.level];
 		const requiredTech = `incinerator_lvl${this.level + 1}` as TechnologyId;

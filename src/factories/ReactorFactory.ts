@@ -1,6 +1,9 @@
 import { type JsonObject, tryArray, tryNumber, tryObject } from '../_';
 import { Ball, type BallLevel, type BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard, HexCell } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
+import type { HexCell } from '../hexCell';
 import { Icons } from '../icons';
 import { RECIPES, type Recipe, type RecipeId } from '../recipes';
 import type { TechnologyId } from '../technologies';
@@ -81,7 +84,7 @@ export class ReactorFactory extends Factory {
 			conditionOn: null,
 		};
 	}
-	public override tick(_economy: EconomyManager, _graphics: GraphicsManager): void {}
+	public override tick(_economy: Economy, _graphics: Graphics): void {}
 
 	public get activeRecipe(): Recipe | null {
 		return this.activeRecipeId === null ? null : (RECIPES[this.activeRecipeId] ?? null);
@@ -102,13 +105,13 @@ export class ReactorFactory extends Factory {
 		return total;
 	}
 
-	public changeRecipe(recipeId: RecipeId | null, graphics: GraphicsManager): void {
+	public changeRecipe(recipeId: RecipeId | null, graphics: Graphics): void {
 		this.activeRecipeId = recipeId;
 		graphics.refreshMenu();
 		graphics.renderSimulationOverlay();
 	}
 
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
+	public override renderVisualOverlay(graphics: Graphics): void {
 		graphics.renderCellStars(`cell_stars_${this.id}`, this.cell, this.level);
 		const svgElement = graphics.svgElement;
 
@@ -165,7 +168,7 @@ export class ReactorFactory extends Factory {
 		document.getElementById(`storage_hole_${this.id}_out`)?.remove();
 	}
 
-	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, graphics: Graphics): string {
 		let s = '';
 		for (const slot of this.getSlots()) {
 			s += `${slot.id}: ${slot.ball?.id ?? '-'}, `;
@@ -174,9 +177,9 @@ export class ReactorFactory extends Factory {
 		return `
             <div class="factory-menu-title">${this.icon} Reactor</div>
             <div class="tray-divider"></div>
-            <button onclick="event.stopPropagation();window.gameBoard.selectedCell.factory.changeRecipe(null, window.gameBoard)" class="tray-action-btn btn-recipe-toggle ${this.activeRecipe === null ? 'active' : ''}">Recipe: None</button>
-            <button onclick="event.stopPropagation();window.gameBoard.selectedCell.factory.changeRecipe(1, window.gameBoard)" class="tray-action-btn btn-recipe-toggle ${this.activeRecipeId === 1 ? 'active' : ''}">Recipe: Level 1</button>
-            <button onclick="event.stopPropagation();window.gameBoard.incinerateBalls()" class="tray-action-btn incinerate">${Icons.incinerate} Incinerate Balls</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.factory.changeRecipe(null, window.game)" class="tray-action-btn btn-recipe-toggle ${this.activeRecipe === null ? 'active' : ''}">Recipe: None</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.factory.changeRecipe(1, window.game)" class="tray-action-btn btn-recipe-toggle ${this.activeRecipeId === 1 ? 'active' : ''}">Recipe: Level 1</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.incinerateBalls(window.game.economy,window.game.graphics)" class="tray-action-btn incinerate">${Icons.incinerate} Incinerate Balls</button>
             <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">${s}</div>
             <div class="spacer-right"></div>
             ${graphics.getFactoryDemolishButtonHTML(economy, this)}

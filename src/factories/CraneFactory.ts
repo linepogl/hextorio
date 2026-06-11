@@ -1,7 +1,10 @@
 import { type JsonObject, tryArray, tryNumber, tryObject } from '../_';
 import { playRotateSound } from '../ambientMusic';
 import type { Ball, BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard, HexCell } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
+import type { HexCell } from '../hexCell';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, Slot } from './_factory';
@@ -95,18 +98,18 @@ export class CraneFactory extends Factory {
 		return this.pullOrientation;
 	}
 
-	public rotatePullOrientation(direction: number, cell: HexCell, graphics: GraphicsManager): void {
+	public rotatePullOrientation(direction: number, cell: HexCell, graphics: Graphics): void {
 		this.pullOrientation = (this.pullOrientation + direction + 6) % 6;
 		graphics.refreshCellVisualState(cell);
 		graphics.renderSimulationOverlay();
 		playRotateSound();
 	}
 
-	// public override tick(_cellId: string, _economy: EconomyManager) {
+	// public override tick(_cellId: string, _economy: Economy) {
 	// 	return { updatedNextTickBalls: this.nextTickBalls };
 	// }
 
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
+	public override renderVisualOverlay(graphics: Graphics): void {
 		graphics.renderCellPullOrientationArrow(`cell_pull_arrow_${this.id}`, this.cell, this.pullOrientation);
 		graphics.renderCellPushOrientationArrow(`cell_push_arrow_${this.id}`, this.cell, this.pushOrientation);
 		graphics.renderCellStars(`cell_stars_${this.id}`, this.cell, this.level);
@@ -120,7 +123,7 @@ export class CraneFactory extends Factory {
 		document.getElementById(`cell_stars_${this.id}`)?.remove();
 	}
 
-	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, graphics: Graphics): string {
 		const requiredTech = `crane_lvl${this.level + 1}` as TechnologyId;
 		const levelMarkup = graphics.getFactoryLevelHTML(economy, requiredTech, this, [
 			{
@@ -140,11 +143,11 @@ export class CraneFactory extends Factory {
                 ${this.icon} Crane ${levelMarkup}
             </div>
             <div class="tray-divider"></div>
-            <button onclick="event.stopPropagation();window.gameBoard.rotateStructure(1, event)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
-            <button onclick="event.stopPropagation();window.gameBoard.rotateStructure(-1, event)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.rotateStructure(1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.rotateStructure(-1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
             <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">Pull Direction</div>
-            <button onclick="event.stopPropagation();window.gameBoard.selectedCell.factory.rotatePullOrientation(1, window.gameBoard.selectedCell, window.gameBoard)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
-            <button onclick="event.stopPropagation();window.gameBoard.selectedCell.factory.rotatePullOrientation(-1, window.gameBoard.selectedCell, window.gameBoard)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.factory.rotatePullOrientation(1, window.game.selectedCell, window.game)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.factory.rotatePullOrientation(-1, window.game.selectedCell, window.game)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
             <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">${s}</div>
             <div class="spacer-right"></div>
             ${graphics.getFactoryDemolishButtonHTML(economy, this)}

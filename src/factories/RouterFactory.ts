@@ -1,6 +1,9 @@
 import { type JsonObject, tryArray, tryBoolean, tryNumber, tryObject } from '../_';
 import type { Ball, BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard, HexCell } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
+import type { HexCell } from '../hexCell';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, Slot } from './_factory';
@@ -80,12 +83,12 @@ export class RouterFactory extends Factory {
 		return this.ballDirection;
 	}
 
-	public toggleDirection(direction: number, graphics: GraphicsManager): void {
+	public toggleDirection(direction: number, graphics: Graphics): void {
 		this.activeDirections[direction] = !this.activeDirections[direction];
 		graphics.renderSimulationOverlay();
 	}
 
-	// public override tick(_cellId: string, _economy: EconomyManager) {
+	// public override tick(_cellId: string, _economy: Economy) {
 	// 	// Process each ball through the router to the next active direction
 	// 	for (const ball of this.balls) {
 	// 		this.ballDirection = this.nextDirection;
@@ -105,7 +108,7 @@ export class RouterFactory extends Factory {
 	// 	return { updatedNextTickBalls: this.nextTickBalls };
 	// }
 
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
+	public override renderVisualOverlay(graphics: Graphics): void {
 		graphics.renderCellIcon(`cell_icon_${this.id}`, this.cell, this.icon);
 		for (const orientation of [0, 1, 2, 3, 4, 5]) {
 			if (this.activeDirections[orientation]) {
@@ -123,7 +126,7 @@ export class RouterFactory extends Factory {
 		}
 	}
 
-	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, graphics: Graphics): string {
 		const angles = [-Math.PI / 3, (-Math.PI * 2) / 3, Math.PI, (Math.PI * 2) / 3, Math.PI / 3, 0];
 		const directionOrder = [2, 1, 3, 0, 4, 5];
 		const directionButtons = directionOrder
@@ -157,7 +160,7 @@ export class RouterFactory extends Factory {
           <polygon points="${p1X},${p1Y} ${p2X},${p2Y} ${p3X},${p3Y}" fill="currentColor" />
         </svg>`;
 
-				return `<button onclick="event.stopPropagation();window.gameBoard.selectedCell.factory.toggleDirection(${dir}, window.gameBoard)" class="router-dir-btn ${btnClass}">${svg}</button>`;
+				return `<button onclick="event.stopPropagation();window.game.selectedCell.factory.toggleDirection(${dir}, window.game)" class="router-dir-btn ${btnClass}">${svg}</button>`;
 			})
 			.join('');
 

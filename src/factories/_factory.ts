@@ -1,7 +1,10 @@
 import { type JsonObject, type JsonValue, tryNumber, tryObject } from '../_';
 import { playUpgradeSound } from '../ambientMusic';
 import { Ball, type BallMove } from '../ball';
-import type { EconomyManager, GraphicsManager, HexBoard, HexCell } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
+import type { HexCell } from '../hexCell';
 import type { TechnologyId } from '../technologies';
 
 const FACTORY_TYPES = ['empty', 'generator', 'belt', 'reactor', 'incinerator', 'storage', 'router', 'research', 'crane'] as const;
@@ -57,7 +60,7 @@ export abstract class Factory {
 	public abstract getSlots(): Iterable<Slot>;
 	public abstract getPullSlots(): Iterable<Slot>;
 	public abstract getPushSlots(_ball: Ball): Iterable<Slot>;
-	public tick(_economy: EconomyManager, _graphics: GraphicsManager): void {}
+	public tick(_economy: Economy, _graphics: Graphics): void {}
 	public manualReset(): void {}
 	public level: number = 1;
 
@@ -68,14 +71,14 @@ export abstract class Factory {
 	public abstract get requiredTech(): TechnologyId | null;
 	public abstract get absorbsBalls(): boolean;
 
-	public abstract renderVisualOverlay(graphics: GraphicsManager): void;
-	public abstract getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string;
+	public abstract renderVisualOverlay(graphics: Graphics): void;
+	public abstract getMenuHTML(economy: Economy, graphics: Graphics): string;
 	public abstract cleanupVisualOverlay(): void;
 
 	public abstract get totalCost(): number;
 	public abstract get upgradeCost(): number;
 	public abstract ensureSlots(): void;
-	public upgrade(economy: EconomyManager, graphics: GraphicsManager): void {
+	public upgrade(economy: Economy, graphics: Graphics): void {
 		const nextLevelCost = this.upgradeCost;
 		if (nextLevelCost === +Infinity) return;
 

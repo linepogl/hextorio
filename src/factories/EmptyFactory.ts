@@ -3,7 +3,10 @@
 import { type JsonObject, tryNumber, tryObject } from '../_';
 import { playCancelConstructionSound, playConstructionSound, playDemolitionSound } from '../ambientMusic';
 import type { Ball, BallMove } from '../ball';
-import { type EconomyManager, type GraphicsManager, type HexBoard, HexCell } from '../game';
+import type { Economy } from '../economy';
+import type { Graphics } from '../graphics';
+import type { HexBoard } from '../hexBoard';
+import { HexCell } from '../hexCell';
 import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
 import { Factory, type FactoryType, type Slot, tryFactoryType } from './_factory';
@@ -80,7 +83,7 @@ export class EmptyFactory extends Factory {
 		return EmptyFactory._factoryBuilders;
 	}
 
-	public startConstruction(target: FactoryType, economy: EconomyManager, graphics: GraphicsManager): void {
+	public startConstruction(target: FactoryType, economy: Economy, graphics: Graphics): void {
 		if (target === 'empty') return;
 
 		const factoryPrototype = EmptyFactory.getFactoryPrototype(target);
@@ -119,7 +122,7 @@ export class EmptyFactory extends Factory {
 		playConstructionSound();
 	}
 
-	public cancelConstruction(cell: HexCell, economy: EconomyManager, graphics: GraphicsManager): void {
+	public cancelConstruction(cell: HexCell, economy: Economy, graphics: Graphics): void {
 		if (null === this.constructing) return;
 
 		const factoryPrototype = EmptyFactory.getFactoryPrototype(this.constructing.type);
@@ -137,7 +140,7 @@ export class EmptyFactory extends Factory {
 		playCancelConstructionSound();
 	}
 
-	public startDemolition(cell: HexCell, originalFactory: Factory, economy: EconomyManager, graphics: GraphicsManager): void {
+	public startDemolition(cell: HexCell, originalFactory: Factory, economy: Economy, graphics: Graphics): void {
 		// Immediately incinerate all balls and refund their value
 		let ballsRefund = 0;
 		for (const slot of originalFactory.getSlots()) {
@@ -163,7 +166,7 @@ export class EmptyFactory extends Factory {
 		playDemolitionSound();
 	}
 
-	public override tick(economy: EconomyManager, graphics: GraphicsManager) {
+	public override tick(economy: Economy, graphics: Graphics) {
 		this.justDemolished = null;
 
 		if (this.constructing) {
@@ -191,15 +194,8 @@ export class EmptyFactory extends Factory {
 			}
 		}
 	}
-	// public override tick(_cellId: string, economy: EconomyManager) {
-	// 	this.justDemolished = null;
-	//
-	// 	}
-	//
-	// 	return { updatedNextTickBalls: this.nextTickBalls };
-	// }
 
-	public override renderVisualOverlay(graphics: GraphicsManager): void {
+	public override renderVisualOverlay(graphics: Graphics): void {
 		const cellPolygon = document.getElementById(this.cell.id);
 		if (cellPolygon) cellPolygon.classList.toggle('under-demolition', this.demolishing !== null);
 		if (cellPolygon) cellPolygon.classList.toggle('under-construction', this.constructing !== null);
@@ -224,7 +220,7 @@ export class EmptyFactory extends Factory {
 		document.getElementById(`cell_progress_bar_${this.id}`)?.remove();
 	}
 
-	public override getMenuHTML(economy: EconomyManager, _graphics: GraphicsManager): string {
+	public override getMenuHTML(economy: Economy, _graphics: Graphics): string {
 		if (this.demolishing) {
 			return `
                 <div class="factory-menu-header">
@@ -241,7 +237,7 @@ export class EmptyFactory extends Factory {
                     ${targetFactory.icon} Building ${targetFactory.name}...
                 </div>
                 <div class="spacer-right"></div>
-                <button onclick="event.stopPropagation();window.gameBoard.cancelConstruction()" class="tray-action-btn btn-action-demolish">
+                <button onclick="event.stopPropagation();window.game.selectedCell.cancelConstruction(window.game.economy,window.game.graphics)" class="tray-action-btn btn-action-demolish">
                     ${Icons.cancel} Cancel Construction
                 </button>
             `;
@@ -260,7 +256,7 @@ export class EmptyFactory extends Factory {
 				const disabledAttr = canAfford ? '' : 'disabled';
 
 				shopButtonsHTML += `
-                <button onclick="event.stopPropagation();window.gameBoard.startConstruction('${factory.type}', window.gameBoard, window.gameBoard)" class="tray-action-btn btn-build-${factory.type}" style="position: relative;" ${disabledAttr}>
+                <button onclick="event.stopPropagation();window.game.selectedCell.startConstruction('${factory.type}',window.game.economy,window.game.graphics)" class="tray-action-btn btn-build-${factory.type}" style="position: relative;" ${disabledAttr}>
                     ${factory.icon}
                     <div class="build-info-panel">
                         <div class="build-info-panel-title">Build ${factory.name}</div>
