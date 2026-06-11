@@ -163,7 +163,7 @@ export class EmptyFactory extends Factory {
 		playDemolitionSound();
 	}
 
-	public override altTick(economy: EconomyManager, graphics: GraphicsManager) {
+	public override tick(economy: EconomyManager, graphics: GraphicsManager) {
 		this.justDemolished = null;
 
 		if (this.constructing) {

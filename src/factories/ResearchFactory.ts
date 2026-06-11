@@ -45,12 +45,13 @@ export class ResearchFactory extends Factory {
 					from: this.slot,
 					to: this.evictedSlot,
 					priority: 0,
+					conditionOn: null,
 				};
 			}
 		}
 	}
 
-	public override altTick(economy: EconomyManager, _graphics: GraphicsManager) {
+	public override tick(economy: EconomyManager, _graphics: GraphicsManager) {
 		this.justResearched = null;
 		if (null !== this.evictedSlot.ball) {
 			this.justResearched = this.evictedSlot.ball;

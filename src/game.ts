@@ -2,10 +2,11 @@
 
 import { tryArray, tryNumber, tryObject, tryString } from './_';
 import { initializeAmbientMusic, playManualIncinerationSound, playRotateSound } from './ambientMusic';
-import type { Ball, BallId, BallLevel, BallMove } from './ball';
+import type { BallId, BallLevel } from './ball';
 import { Factory, type FactoryType, isOrientable } from './factories/_factory';
 import { EmptyFactory } from './factories/EmptyFactory';
 import { GeneratorFactory } from './factories/GeneratorFactory';
+import { tick } from './game/tick';
 import { Icons } from './icons';
 import { openResearchModal, refreshResearchModal } from './researchModal';
 import { DEFAULT_ACQUIRED_TECHS, TECHNOLOGIES, type TechnologyId, tryTechnologyId } from './technologies';
@@ -78,7 +79,7 @@ export class HexBoard implements EconomyManager, GraphicsManager {
 	public svgElement: SVGElement;
 	public readonly hexSize: number = HEX_SIZE;
 	private menuElement: HTMLElement;
-	private cells: Map<string, HexCell> = new Map();
+	public readonly cells: Map<string, HexCell> = new Map();
 	private selectedCell: HexCell | null = null;
 	private totalEnergy = 0;
 	private totalKnowledge = 0;
@@ -675,33 +676,6 @@ export class HexBoard implements EconomyManager, GraphicsManager {
 		return this.researchTimer;
 	}
 
-	private tryBallMove(move: BallMove, initialBall: Ball, seen: Set<BallId> = new Set<BallId>()): boolean {
-		seen.add(move.ball.id);
-		const blockingBall = move.to.ball;
-		if (null !== blockingBall) {
-			if (!seen.has(blockingBall.id)) {
-				if (blockingBall.move !== null) return false; // the blocking ball has already moved.
-				let success = false;
-				for (const blockingBallMove of blockingBall.moves) {
-					success = this.tryBallMove(blockingBallMove, initialBall, seen);
-					if (success) break;
-				}
-				if (!success) return false; // impossible to move the blocking ball
-				if (move.to.ball !== null && move.to.ball.move !== null) return false; // some other ball has taken the slot!
-			}
-		}
-		if (null !== move.from) {
-			if (move.from.ball?.id === move.ball.id) {
-				move.from.ball = null;
-			}
-		}
-		move.to.ball = move.ball; // move or spawn ball
-		move.ball.slot = move.to;
-		move.ball.move = move;
-
-		return true;
-	}
-
 	private async gameLoop(timestamp: number): Promise<void> {
 		if (!this.lastTickTime) this.lastTickTime = timestamp - this.tickInterval;
 		const elapsed = timestamp - this.lastTickTime;
@@ -710,217 +684,7 @@ export class HexBoard implements EconomyManager, GraphicsManager {
 			this.lastTickTime = timestamp;
 			this.tickCounter++;
 
-			// 0. Reset all balls
-			for (const cell of this.cells.values()) {
-				for (const slot of cell.factory.getSlots()) {
-					if (null === slot.ball) continue;
-					slot.ball.move = null;
-					slot.ball.moves = [];
-				}
-			}
-
-			// 1. Find all possible moves
-			const moves = [];
-			for (const cell of this.cells.values()) {
-				for (const move of cell.factory.calculateMoves(this)) {
-					moves.push({
-						...move,
-						priority: Math.random(),
-					});
-				}
-			}
-
-			moves.sort((a, b) => b.priority - a.priority);
-			for (const move of moves) {
-				move.ball.moves.push(move);
-			}
-
-			// 2. Examine moves
-			while (moves.length > 0) {
-				const move = moves.pop();
-				if (undefined === move) continue;
-				if (move.ball.move === null) {
-					this.tryBallMove(move, move.ball);
-				}
-			}
-
-			// 3. Apply moves
-			for (const cell of this.cells.values()) {
-				cell.factory.altTick(this, this);
-			}
-
-			// const intendedMovements = new Map<string, string>();
-			// const targetCompetitors = new Map<string, string[]>();
-			// const pulledBalls = new Set<string>();
-			//
-			// // PHASE 0: Handle Crane Pulling (highest priority)
-			// this.cells.forEach(cell => {
-			// 	if (cell.factory.type === 'crane') {
-			// 		const crane = cell.factory as any;
-			// 		const pullCoord = this.getNeighborCoordinate(cell.q, cell.r, crane.getPullOrientation());
-			// 		const pullId = `hex_${pullCoord.q}_${pullCoord.r}`;
-			// 		const sourceCell = this.cells.get(pullId);
-			//
-			// 		if (sourceCell && sourceCell.factory.balls.length > 0) {
-			// 			const pulledBall = sourceCell.factory.balls[0];
-			// 			// Mark the ball as pulled so source factory doesn't process it
-			// 			(pulledBall as any).pulledThisTick = true;
-			// 			pulledBalls.add(pulledBall.id);
-			// 			// Register intention to transfer to crane
-			// 			intendedMovements.set(pullId, cell.id);
-			// 			if (!targetCompetitors.has(cell.id)) targetCompetitors.set(cell.id, []);
-			// 			targetCompetitors.get(cell.id)?.push(pullId);
-			// 		}
-			// 	}
-			// });
-			//
-			// // PHASE 1: Route Transport Path Objectives
-			// this.cells.forEach(cell => {
-			// 	const factory = cell.factory;
-			//
-			// 	// Query if the factory wants to push items down its active orientation vector
-			// 	// Skip if the first ball was pulled by a crane
-			// 	if (factory.hasBallToPush(cell.factory.balls) && !(cell.factory.balls[0] as any).pulledThisTick) {
-			// 		const targetCell = isOrientable(factory) ? this.getNeighborCell(cell, factory.pushOrientation) : null;
-			//
-			// 		if (null !== targetCell) {
-			// 			const targetFactory = targetCell.factory;
-			//
-			// 			// Check if the downstream module is willing to accept this specific entity type
-			// 			if (targetFactory.canAcceptBall(targetCell.factory.balls, cell.factory.balls[0], targetCell.id)) {
-			// 				intendedMovements.set(cell.id, targetCell.id);
-			// 				if (!targetCompetitors.has(targetCell.id)) targetCompetitors.set(targetCell.id, []);
-			// 				targetCompetitors.get(targetCell.id)?.push(cell.id);
-			// 			}
-			// 		}
-			// 	}
-			// });
-			//
-			// // PHASE 2: Arbitrate Crossroad Merge Collision Battles
-			// const filteredMovements = new Map<string, string>();
-			// intendedMovements.forEach((targetId, sourceId) => {
-			// 	const competitors = targetCompetitors.get(targetId)!;
-			// 	// Deterministic string sort tie-breaker creates a stable round-robin sequence
-			// 	if (competitors.length === 1 || sourceId === competitors.sort()[0]) {
-			// 		filteredMovements.set(sourceId, targetId);
-			// 	}
-			// });
-			//
-			// // PHASE 3: Evaluate Structural Capacities Downstream (Backpressure Propagation)
-			// const approvedMovements = new Map<string, string>();
-			// let movementsChanged = true;
-			//
-			// while (movementsChanged) {
-			// 	movementsChanged = false;
-			//
-			// 	filteredMovements.forEach((targetId, sourceId) => {
-			// 		if (!approvedMovements.has(sourceId)) {
-			// 			const targetCell = this.cells.get(targetId)!;
-			// 			const targetFactory = targetCell.factory;
-			//
-			// 			let incomingCount = 0;
-			// 			approvedMovements.forEach(tId => {
-			// 				if (tId === targetId) incomingCount++;
-			// 			});
-			//
-			// 			// Use getIncomingCapacity to check if there's room for the incoming ball
-			// 			const availableCapacity = targetFactory.getIncomingCapacity(targetCell.factory.balls, targetCell.id);
-			//
-			// 			// Check if adding this incoming ball plus already-approved incoming exceeds capacity
-			// 			if (incomingCount + 1 <= availableCapacity) {
-			// 				approvedMovements.set(sourceId, targetId);
-			// 				movementsChanged = true;
-			// 			}
-			// 		}
-			// 	});
-			// }
-			//
-			// // Lock Resolution Passes (Circular Buffer Deadlock Breaks)
-			// // Allows full rings of completely filled conveyor belts to rotate simultaneously
-			// filteredMovements.forEach((_startTargetId, startSourceId) => {
-			// 	if (!approvedMovements.has(startSourceId)) {
-			// 		const path = new Set<string>();
-			// 		let currentId = startSourceId;
-			// 		let isLoop = false;
-			// 		while (filteredMovements.has(currentId) && !approvedMovements.has(currentId)) {
-			// 			path.add(currentId);
-			// 			const nextId = filteredMovements.get(currentId)!;
-			// 			if (nextId === startSourceId) {
-			// 				isLoop = true;
-			// 				break;
-			// 			}
-			// 			if (path.has(nextId)) break;
-			// 			currentId = nextId;
-			// 		}
-			// 		if (isLoop) {
-			// 			path.forEach(id => {
-			// 				approvedMovements.set(id, filteredMovements.get(id)!);
-			// 			});
-			// 		}
-			// 	}
-			// });
-			//
-			// // PHASE 4: Execute Transport Dispatches (Shift Moving Pieces)
-			// this.cells.forEach(c => {
-			// 	c.factory.nextTickBalls = [];
-			// });
-			// this.cells.forEach(cell => {
-			// 	cell.factory.balls.forEach((ball, idx) => {
-			// 		if (idx === 0 && approvedMovements.has(cell.id)) {
-			// 			const targetCell = this.cells.get(approvedMovements.get(cell.id)!)!;
-			// 			// Stamp sourceId so the front-end can calculate interpolation paths
-			// 			const newBall: any = new Ball(ball.level, ball.id);
-			// 			newBall.sourceId = cell.id;
-			// 			if ((ball as any).absorbAnimationStarted) {
-			// 				newBall.absorbAnimationStarted = true;
-			// 			}
-			// 			targetCell.factory.nextTickBalls.push(newBall);
-			// 		} else {
-			// 			const newBall: any = new Ball(ball.level, ball.id);
-			// 			if ((ball as any).absorbAnimationStarted) {
-			// 				newBall.absorbAnimationStarted = true;
-			// 			}
-			// 			cell.factory.nextTickBalls.push(newBall);
-			// 		}
-			// 	});
-			// });
-			//
-			// // PHASE 5: Process Internal Module Logical Operations (Ticks & Mutations)
-			// this.cells.forEach(cell => {
-			// 	const factory = cell.factory;
-			// 	const result = factory.tick(cell.id, this);
-			//
-			// 	cell.factory.nextTickBalls = result.updatedNextTickBalls;
-			//
-			// 	// DECENTRALIZED MUTATION INTERCEPTION
-			// 	// Triggers when a blueprint timer finishes charging
-			// 	if (result.triggerMutation) {
-			// 		// Force the old factory to clear its own custom overlay nodes completely
-			// 		cell.factory.cleanupVisualOverlay();
-			//
-			// 		Factory.create(result.triggerMutation).then(newFactory => {
-			// 			cell.factory = newFactory;
-			// 			cell.factory.balls = [];
-			// 			cell.factory.nextTickBalls = [];
-			//
-			// 			this.refreshCellVisualState(cell);
-			// 		});
-			// 	}
-			// });
-			//
-			// // Flush temporary buffers into active registries
-			// this.cells.forEach(cell => {
-			// 	cell.factory.balls = [...cell.factory.nextTickBalls];
-			// });
-			//
-			// // Set frame residency anchors to prevent spawning animation loops from running endlessly
-			// this.cells.forEach(cell => {
-			// 	cell.factory.balls.forEach(ball => {
-			// 		if (ball.sourceId === null) {
-			// 			ball.sourceId = cell.id;
-			// 		}
-			// 	});
-			// });
+			tick(this);
 
 			// Handle research progress
 			this.tickResearch();
@@ -1159,95 +923,6 @@ export class HexBoard implements EconomyManager, GraphicsManager {
 						break;
 				}
 			}
-
-			// 2. Render standard item transit paths uniformly
-			// cell.factory.balls.forEach((ball, index) => {
-			// 	// For absorbing factories, don't render the ball visually (it's absorbed)
-			// 	if (cell.factory.absorbsBalls && ball.sourceId === cell.id) {
-			// 		return;
-			// 	}
-			//
-			// 	// For other factories, render normally
-			// 	const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-			// 	const ballId = `ball_${ball.id}`;
-			// 	c.setAttribute('id', ballId);
-			// 	c.setAttribute('class', `resource-ball lvl-${ball.level}`);
-			//
-			// 	// Interactive manual incineration
-			// 	c.addEventListener('click', (event: MouseEvent) => {
-			// 		event.stopPropagation();
-			// 		ball.incinerateManually(cell, this, this);
-			// 	});
-			//
-			// 	this.svgElement.appendChild(c);
-			//
-			// 	// Only apply offset if balls are visible on top (not absorbed)
-			// 	let offsetX = 0;
-			// 	if (cell.factory.balls.length > 1 && !cell.factory.absorbsBalls) {
-			// 		offsetX = (index - (cell.factory.balls.length - 1) / 2) * 6;
-			// 	}
-			//
-			// 	const fx = x + offsetX;
-			// 	const fy = y;
-			//
-			// 	// Track visual transitions or local generator spawns smoothly
-			// 	if (ball.sourceId && ball.sourceId !== cell.id) {
-			// 		// Standard Slide Animation (sourceId indicates it just arrived from another cell)
-			// 		const src = this.cells.get(ball.sourceId);
-			// 		if (src) {
-			// 			const sp = this.hexToPixel(src.q, src.r);
-			// 			c.setAttribute('cx', sp.x.toString());
-			// 			c.setAttribute('cy', sp.y.toString());
-			// 			c.setAttribute('r', '10');
-			//
-			// 			// Set transform origins dynamically so hover states scale from the absolute center
-			// 			c.style.transformOrigin = `${fx}px ${fy}px`;
-			//
-			// 			setTimeout(() => {
-			// 				// Move circle to destination
-			// 				c.setAttribute('cx', fx.toString());
-			// 				c.setAttribute('cy', fy.toString());
-			//
-			// 				// If factory absorbs balls, apply the combined transfer+absorb animation
-			// 				if (cell.factory.absorbsBalls) {
-			// 					c.classList.add('anim-transfer-absorb');
-			// 					// Override transition timing for combined animation (500ms total for movement + shrink)
-			// 					c.style.transition = 'cx 0.5s cubic-bezier(0.25, 1, 0.5, 1), cy 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.15s ease';
-			// 					// Track animation with proper element ID
-			// 					this.animatingBalls.set(ball.id, {
-			// 						elementId: ballId,
-			// 						startTime: performance.now(),
-			// 					});
-			// 					// Clean up after animation completes (500ms)
-			// 					setTimeout(() => {
-			// 						c.remove();
-			// 						this.animatingBalls.delete(ball.id);
-			// 					}, 500);
-			// 				}
-			//
-			// 				// Update sourceId to mark transfer as complete
-			// 				ball.sourceId = cell.id;
-			// 			}, 0);
-			// 		}
-			// 	} else if (ball.sourceId === null && cell.factory.type === 'generator') {
-			// 		// Generator Spawning Path (sourceId === null indicates freshly generated)
-			// 		c.setAttribute('cx', fx.toString());
-			// 		c.setAttribute('cy', fy.toString());
-			// 		c.setAttribute('r', '10');
-			// 		c.classList.add('anim-ball-spawn');
-			// 		c.style.transformOrigin = `${fx}px ${fy}px`;
-			// 		// Mark animation as done by setting sourceId to current cell
-			// 		ball.sourceId = cell.id;
-			// 	} else {
-			// 		// Stationary / Resting Path
-			// 		c.setAttribute('cx', fx.toString());
-			// 		c.setAttribute('cy', fy.toString());
-			// 		c.setAttribute('r', '10');
-			//
-			// 		// FIX: Maps the transform point for resting items so mouse scales remain perfectly centered
-			// 		c.style.transformOrigin = `${fx}px ${fy}px`;
-			// 	}
-			// });
 		});
 	}
 

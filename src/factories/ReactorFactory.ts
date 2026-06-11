@@ -63,15 +63,14 @@ export class ReactorFactory extends Factory {
 		for (let i = 0; i < recipe.input.length; i++) {
 			const slot = this.slots[i];
 			if (slot.ball === null) continue;
-			for (let i = 0; i < recipe.input.length; i++) {
-				yield {
-					type: 'implode',
-					from: slot,
-					to: this.outSlot,
-					ball: slot.ball,
-					priority: 0,
-				};
-			}
+			yield {
+				type: 'implode',
+				from: slot,
+				to: null,
+				ball: slot.ball,
+				priority: 0,
+				conditionOn: this.outSlot,
+			};
 		}
 		yield {
 			type: 'react',
@@ -79,9 +78,10 @@ export class ReactorFactory extends Factory {
 			to: this.outSlot,
 			ball: new Ball(recipe.level, this.outSlot),
 			priority: 0,
+			conditionOn: null,
 		};
 	}
-	public override altTick(_economy: EconomyManager, _graphics: GraphicsManager): void {}
+	public override tick(_economy: EconomyManager, _graphics: GraphicsManager): void {}
 
 	public get activeRecipe(): Recipe | null {
 		return this.activeRecipeId === null ? null : (RECIPES[this.activeRecipeId] ?? null);
@@ -166,12 +166,18 @@ export class ReactorFactory extends Factory {
 	}
 
 	public override getMenuHTML(economy: EconomyManager, graphics: GraphicsManager): string {
+		let s = '';
+		for (const slot of this.getSlots()) {
+			s += `${slot.id}: ${slot.ball?.id ?? '-'}, `;
+		}
+
 		return `
             <div class="factory-menu-title">${this.icon} Reactor</div>
             <div class="tray-divider"></div>
             <button onclick="event.stopPropagation();window.gameBoard.selectedCell.factory.changeRecipe(null, window.gameBoard)" class="tray-action-btn btn-recipe-toggle ${this.activeRecipe === null ? 'active' : ''}">Recipe: None</button>
             <button onclick="event.stopPropagation();window.gameBoard.selectedCell.factory.changeRecipe(1, window.gameBoard)" class="tray-action-btn btn-recipe-toggle ${this.activeRecipeId === 1 ? 'active' : ''}">Recipe: Level 1</button>
             <button onclick="event.stopPropagation();window.gameBoard.incinerateBalls()" class="tray-action-btn incinerate">${Icons.incinerate} Incinerate Balls</button>
+            <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">${s}</div>
             <div class="spacer-right"></div>
             ${graphics.getFactoryDemolishButtonHTML(economy, this)}
         `;

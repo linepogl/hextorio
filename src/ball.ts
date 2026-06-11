@@ -90,6 +90,7 @@ export interface BallMove {
 	readonly type: BallMoveType;
 	readonly ball: Ball;
 	readonly from: null | Slot;
-	readonly to: Slot;
+	readonly to: null | Slot;
 	readonly priority: number;
+	readonly conditionOn: null | Slot;
 }

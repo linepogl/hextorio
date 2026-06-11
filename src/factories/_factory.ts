@@ -57,7 +57,7 @@ export abstract class Factory {
 	public abstract getSlots(): Iterable<Slot>;
 	public abstract getPullSlots(): Iterable<Slot>;
 	public abstract getPushSlots(_ball: Ball): Iterable<Slot>;
-	public altTick(_economy: EconomyManager, _graphics: GraphicsManager): void {}
+	public tick(_economy: EconomyManager, _graphics: GraphicsManager): void {}
 	public manualReset(): void {}
 	public level: number = 1;
 

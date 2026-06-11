@@ -53,6 +53,7 @@ export class BeltFactory extends Factory {
 						from: slot,
 						to: pushSlot,
 						priority: 0,
+						conditionOn: null,
 					};
 				}
 			}

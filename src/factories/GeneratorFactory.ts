@@ -44,11 +44,12 @@ export class GeneratorFactory extends Factory {
 				from: null,
 				to: this.slot,
 				priority: 0,
+				conditionOn: null,
 			};
 		}
 	}
 
-	public override altTick(_economy: EconomyManager, _graphics: GraphicsManager) {
+	public override tick(_economy: EconomyManager, _graphics: GraphicsManager) {
 		if (null === this.slot.ball) {
 			this.generationTimer++;
 		} else {

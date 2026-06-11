@@ -55,6 +55,7 @@ export class CraneFactory extends Factory {
 						from: pullSlot,
 						to: slot,
 						priority: 0,
+						conditionOn: null,
 					};
 				}
 			}
@@ -71,6 +72,7 @@ export class CraneFactory extends Factory {
 						from: slot,
 						to: pushSlot,
 						priority: 0,
+						conditionOn: null,
 					};
 				}
 			}
