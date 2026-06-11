@@ -1,7 +1,8 @@
 import type { Economy } from './economy';
 import type { Graphics } from './graphics';
+import type { TechnologyId } from './technologies';
 import { Icons } from './icons';
-import { TECHNOLOGIES, type TechnologyId } from './technologies';
+import { TECHNOLOGIES } from './technologies';
 
 function computeTechDepths(): Map<TechnologyId, number> {
 	const depths = new Map<TechnologyId, number>();
@@ -38,9 +39,9 @@ function computeTechDepths(): Map<TechnologyId, number> {
 	return depths;
 }
 
-function getAvailableDependencies(techId: TechnologyId): TechnologyId[] {
+function getAvailableDependencies(techId: TechnologyId): ReadonlyArray<TechnologyId> {
 	const tech = TECHNOLOGIES[techId];
-	if (!tech) return [];
+	if (tech === undefined) return [];
 	return tech.requirements;
 }
 

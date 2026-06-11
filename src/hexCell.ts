@@ -1,9 +1,9 @@
-import { playManualIncinerationSound, playRotateSound } from './ambientMusic';
 import type { Economy } from './economy';
 import type { Factory, FactoryType } from './factories/_factory';
+import type { Graphics } from './graphics';
+import { playManualIncinerationSound, playRotateSound } from './ambientMusic';
 import { isOrientable } from './factories/_factory';
 import { EmptyFactory } from './factories/EmptyFactory';
-import type { Graphics } from './graphics';
 import { Icons } from './icons';
 
 export const HEX_SIZE = 45;
@@ -20,7 +20,6 @@ export class HexCell {
 		public readonly q: number,
 		public readonly r: number,
 		public readonly cellLayout: 'playable' | 'half-cell' = 'playable',
-		public readonly cutSector: number = -1,
 	) {
 		this.id = `hex_${this.q}_${this.r}`;
 		this.x = HEX_SIZE * (Math.sqrt(3) * this.q + (Math.sqrt(3) / 2) * this.r) + CENTER_X;
@@ -39,6 +38,7 @@ export class HexCell {
 		}
 		if (totalEnergy === 0) return;
 		graphics.refreshCellVisualState(this);
+		this.factory.renderVisualOverlay(graphics);
 		graphics.displayFloatingText(Icons.energy, totalEnergy, this.x, this.y);
 		economy.addEnergy(totalEnergy);
 		graphics.refreshEconomyHUD();

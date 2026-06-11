@@ -1,11 +1,13 @@
-import { type JsonObject, tryNumber, tryObject } from '../_';
+import type { JsonObject } from '../_';
 import type { Ball, BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
-import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
-import { Factory, type FactoryType, Slot } from './_factory';
+import type { FactoryType } from './_factory';
+import { tryNumber, tryObject } from '../_';
+import { Icons } from '../icons';
+import { Factory, Slot } from './_factory';
 
 export class IncineratorFactory extends Factory {
 	public override readonly type: FactoryType = 'incinerator';
@@ -16,8 +18,8 @@ export class IncineratorFactory extends Factory {
 	public override readonly requiredTech: TechnologyId = 'incinerator_lvl1';
 
 	private incinerationTimer: number = 0;
-	private slot: Slot = new Slot(this);
-	private evictedSlot: Slot = new Slot(this);
+	private slot: Slot = new Slot(this, true);
+	private evictedSlot: Slot = new Slot(this, false);
 	private justBurned: Ball | null = null;
 
 	private static readonly UPGRADE_COSTS = [50, 100, 1000, 10000, 25000];

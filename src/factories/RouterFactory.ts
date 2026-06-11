@@ -1,12 +1,14 @@
-import { type JsonObject, tryArray, tryBoolean, tryNumber, tryObject } from '../_';
+import type { JsonObject } from '../_';
 import type { Ball, BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
 import type { HexCell } from '../hexCell';
-import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
-import { Factory, type FactoryType, Slot } from './_factory';
+import type { FactoryType } from './_factory';
+import { tryArray, tryBoolean, tryNumber, tryObject } from '../_';
+import { Icons } from '../icons';
+import { Factory, Slot } from './_factory';
 
 export class RouterFactory extends Factory {
 	public override readonly type: FactoryType = 'router';
@@ -38,7 +40,7 @@ export class RouterFactory extends Factory {
 		return this.slots;
 	}
 	public override ensureSlots() {
-		while (this.slots.length < this.throughput) this.slots.push(new Slot(this));
+		while (this.slots.length < this.throughput) this.slots.push(new Slot(this, true));
 		while (this.slots.length > this.throughput) this.slots.pop();
 	}
 

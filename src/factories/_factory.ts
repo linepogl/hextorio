@@ -1,11 +1,13 @@
-import { type JsonObject, type JsonValue, tryNumber, tryObject } from '../_';
-import { playUpgradeSound } from '../ambientMusic';
-import { Ball, type BallMove } from '../ball';
+import type { JsonObject, JsonValue } from '../_';
+import type { BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
 import type { HexCell } from '../hexCell';
 import type { TechnologyId } from '../technologies';
+import { tryNumber, tryObject } from '../_';
+import { playUpgradeSound } from '../ambientMusic';
+import { Ball } from '../ball';
 
 const FACTORY_TYPES = ['empty', 'generator', 'belt', 'reactor', 'incinerator', 'storage', 'router', 'research', 'crane'] as const;
 export type FactoryType = (typeof FACTORY_TYPES)[number];
@@ -30,7 +32,7 @@ function nextSlotId(): FactoryId {
 export class Slot {
 	public readonly id: SlotId;
 	public ball: Ball | null = null;
-	public constructor(public readonly factory: Factory) {
+	public constructor(public readonly factory: Factory, public readonly isOverlay: boolean) {
 		this.id = nextSlotId();
 	}
 

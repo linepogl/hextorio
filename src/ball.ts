@@ -1,8 +1,9 @@
-import { type JsonObject, tryNumber } from './_';
-import { playManualIncinerationSound } from './ambientMusic';
+import type { JsonObject } from './_';
 import type { Economy } from './economy';
 import type { Slot } from './factories/_factory';
 import type { Graphics } from './graphics';
+import { tryNumber } from './_';
+import { playManualIncinerationSound } from './ambientMusic';
 import { Icons } from './icons';
 
 export type BallId = string;

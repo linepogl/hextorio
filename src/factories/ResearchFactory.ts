@@ -1,11 +1,13 @@
-import { type JsonObject, tryNumber, tryObject } from '../_';
+import type { JsonObject } from '../_';
 import type { Ball, BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
-import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
-import { Factory, type FactoryType, Slot } from './_factory';
+import type { FactoryType } from './_factory';
+import { tryNumber, tryObject } from '../_';
+import { Icons } from '../icons';
+import { Factory, Slot } from './_factory';
 
 export class ResearchFactory extends Factory {
 	public override readonly type: FactoryType = 'research';
@@ -15,8 +17,8 @@ export class ResearchFactory extends Factory {
 	public override readonly absorbsBalls = false;
 	public override readonly requiredTech: TechnologyId = 'research_center_lvl1';
 
-	private slot: Slot = new Slot(this);
-	private evictedSlot: Slot = new Slot(this);
+	private slot: Slot = new Slot(this, true);
+	private evictedSlot: Slot = new Slot(this, false);
 	private researchTimer: number = 0;
 	public justResearched: Ball | null = null;
 

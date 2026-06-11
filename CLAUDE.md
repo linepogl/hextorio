@@ -10,6 +10,11 @@
 - **Never use the `any` type.** Use `unknown` for truly untyped values, or define proper types. Using `any` disables type checking and defeats the purpose of TypeScript.
 - **Use ES module `import()` syntax for dynamic imports, never `require()`.**  Dynamic imports should use the `import()` function (ESM syntax) rather than `require()`, even when `esModuleInterop` is enabled. This keeps the codebase consistent with ES module standards and avoids potential issues with bundlers like Vite.
 
+## HTML & CSS
+
+- Never inline styles. Use CSS classes instead.
+- If an element is static, it should be created in index.html.
+
 ## Workflow
 
 - Don't do any git operation unless explicitly asked

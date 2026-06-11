@@ -1,15 +1,17 @@
 // factories/EmptyFactory.ts
 
-import { type JsonObject, tryNumber, tryObject } from '../_';
-import { playCancelConstructionSound, playConstructionSound, playDemolitionSound } from '../ambientMusic';
+import type { JsonObject } from '../_';
 import type { Ball, BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
+import type { TechnologyId } from '../technologies';
+import type { FactoryType, Slot } from './_factory';
+import { tryNumber, tryObject } from '../_';
+import { playCancelConstructionSound, playConstructionSound, playDemolitionSound } from '../ambientMusic';
 import { HexCell } from '../hexCell';
 import { Icons } from '../icons';
-import type { TechnologyId } from '../technologies';
-import { Factory, type FactoryType, type Slot, tryFactoryType } from './_factory';
+import { Factory, tryFactoryType } from './_factory';
 import { BeltFactory } from './BeltFactory';
 import { CraneFactory } from './CraneFactory';
 import { GeneratorFactory } from './GeneratorFactory';

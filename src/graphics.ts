@@ -3,10 +3,12 @@ import type { Economy } from './economy';
 import type { Factory } from './factories/_factory';
 import type { HexBoard } from './hexBoard';
 import type { HexCell } from './hexCell';
+import type { TechnologyId } from './technologies';
 import { HEX_SIZE } from './hexCell';
 import { Icons } from './icons';
+import { closeRecipeDrawer } from './recipeDrawer';
 import { openResearchModal, refreshResearchModal } from './researchModal';
-import { TECHNOLOGIES, type TechnologyId } from './technologies';
+import { TECHNOLOGIES } from './technologies';
 
 export class Graphics {
 	public readonly svgElement: SVGElement;
@@ -15,10 +17,10 @@ export class Graphics {
 	private readonly menuElement: HTMLElement;
 	private readonly board: HexBoard;
 	private readonly economy: Economy;
-	private readonly baseGridLayer: SVGGElement;
-	private readonly cellOverlaysLayer: SVGGElement;
-	private readonly ballsLayer: SVGGElement;
-	private readonly floatingTextsLayer: SVGGElement;
+	public readonly baseGridLayer: SVGGElement;
+	public readonly cellOverlaysLayer: SVGGElement;
+	public readonly ballsLayer: SVGGElement;
+	public readonly floatingTextsLayer: SVGGElement;
 
 	private selectedCell: HexCell | null = null;
 	private readonly animatingBalls: Map<string, { elementId: string; startTime: number }> = new Map();
@@ -65,6 +67,7 @@ export class Graphics {
 			el.classList.remove('selected');
 		});
 
+		closeRecipeDrawer();
 		this.selectedCell = cell;
 
 		const activePolygon = document.getElementById(cell.id);
@@ -83,6 +86,7 @@ export class Graphics {
 			el.classList.remove('selected');
 		});
 
+		closeRecipeDrawer();
 		this.menuElement.style.transform = 'translateY(100%)';
 		this.selectedCell = null;
 	}
@@ -261,7 +265,7 @@ export class Graphics {
 				const ball = slot.ball;
 				if (ball === null) continue;
 
-				if (cell.factory.absorbsBalls) {
+				if (!slot.isOverlay) {
 					if (ball.move === null) {
 						continue;
 					}
@@ -294,7 +298,7 @@ export class Graphics {
 						break;
 					case 'push':
 					case 'pull':
-						if (ball.move?.to?.cell.factory.absorbsBalls) {
+						if (ball.move?.to?.isOverlay === false) {
 							ballElement.classList.add('anim-transfer-absorb');
 							setTimeout(() => ballElement.remove(), 500);
 						}

@@ -1,13 +1,15 @@
-import { type JsonObject, tryArray, tryNumber, tryObject } from '../_';
-import { playRotateSound } from '../ambientMusic';
+import type { JsonObject } from '../_';
 import type { Ball, BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
 import type { HexCell } from '../hexCell';
-import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
-import { Factory, type FactoryType, Slot } from './_factory';
+import type { FactoryType } from './_factory';
+import { tryArray, tryNumber, tryObject } from '../_';
+import { playRotateSound } from '../ambientMusic';
+import { Icons } from '../icons';
+import { Factory, Slot } from './_factory';
 
 export class CraneFactory extends Factory {
 	public override readonly type: FactoryType = 'crane';
@@ -42,7 +44,7 @@ export class CraneFactory extends Factory {
 		// none
 	}
 	public override ensureSlots() {
-		while (this.slots.length < this.throughput) this.slots.push(new Slot(this));
+		while (this.slots.length < this.throughput) this.slots.push(new Slot(this, true));
 		while (this.slots.length > this.throughput) this.slots.pop();
 	}
 

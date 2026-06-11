@@ -1,11 +1,14 @@
-import { type JsonObject, tryNumber, tryObject } from '../_';
-import { Ball, type BallMove } from '../ball';
+import type { JsonObject } from '../_';
+import type { BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
-import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
-import { Factory, type FactoryType, Slot } from './_factory';
+import type { FactoryType } from './_factory';
+import { tryNumber, tryObject } from '../_';
+import { Ball } from '../ball';
+import { Icons } from '../icons';
+import { Factory, Slot } from './_factory';
 
 export class GeneratorFactory extends Factory {
 	public override readonly type: FactoryType = 'generator';
@@ -15,6 +18,7 @@ export class GeneratorFactory extends Factory {
 	public override readonly absorbsBalls = false;
 	public override readonly requiredTech: TechnologyId = 'generator_lvl1';
 
+	public pushOrientation: number = 5;
 	private generationTimer: number = 0;
 
 	private static readonly UPGRADE_COSTS = [50, 50, 100, 200, 400];
@@ -23,7 +27,7 @@ export class GeneratorFactory extends Factory {
 		return GeneratorFactory.GENERATION_DURATIONS[this.level - 1] ?? 5;
 	}
 
-	private slot: Slot = new Slot(this);
+	private slot: Slot = new Slot(this, true);
 
 	public override *getSlots(): Iterable<Slot> {
 		yield this.slot;
@@ -32,12 +36,12 @@ export class GeneratorFactory extends Factory {
 		yield this.slot;
 	}
 	public override *getPushSlots(_ball: Ball): Iterable<Slot> {
-		// none
+		yield this.slot;
 	}
 	public override ensureSlots() {}
 
-	public override *calculateMoves(_board: HexBoard): Iterable<BallMove> {
-		if (this.generationTimer + 1 >= this.generationDuration) {
+	public override *calculateMoves(board: HexBoard): Iterable<BallMove> {
+		if (this.generationTimer >= this.generationDuration) {
 			// Always propose a new ball. If the slot is emptied, it will be spawned
 			yield {
 				type: 'spawn',
@@ -47,6 +51,22 @@ export class GeneratorFactory extends Factory {
 				priority: 0,
 				conditionOn: null,
 			};
+		}
+		const ball = this.slot.ball;
+		if (null !== ball) {
+			const pushCell = board.getNeighborCell(this.cell, this.pushOrientation);
+			if (null !== pushCell) {
+				for (const pushSlot of pushCell.factory.getPushSlots(ball)) {
+					yield {
+						type: 'push',
+						ball: ball,
+						from: this.slot,
+						to: pushSlot,
+						priority: 0,
+						conditionOn: null,
+					};
+				}
+			}
 		}
 	}
 
@@ -70,33 +90,13 @@ export class GeneratorFactory extends Factory {
 		return total;
 	}
 
-	// public override tick(_cellId: string, _economy: Economy) {
-	// 	const requiredTicks = GeneratorFactory.GENERATION_DURATIONS[this.level - 1];
-	//
-	// 	if (this.nextTickBalls.length === 0) {
-	// 		this.generationTimer += 1;
-	//
-	// 		if (this.generationTimer >= requiredTicks) {
-	// 			this.nextTickBalls.push(new Ball(0));
-	// 			this.generationTimer = 0;
-	// 		}
-	// 	} else {
-	// 		this.generationTimer = 0;
-	// 	}
-	//
-	// 	return { updatedNextTickBalls: this.nextTickBalls };
-	// }
-
-	/**
-	 * EXTENDED OVERLAY DRAW ENGINE
-	 * Renders both the centered loading bar AND the star level panel layers
-	 */
 	public override renderVisualOverlay(graphics: Graphics): void {
 		graphics.renderCellStars(`cell_stars_${this.id}`, this.cell, this.level);
 		graphics.renderCellIcon(`cell_icon_${this.id}`, this.cell, this.icon);
+		graphics.renderCellPushOrientationArrow(`cell_push_arrow_${this.id}`, this.cell, this.pushOrientation);
 
 		if (this.slot.ball === null) {
-			graphics.renderCellProgressRing(`cell_progress_${this.id}`, this.cell, this.generationTimer, this.generationDuration - 1);
+			graphics.renderCellProgressRing(`cell_progress_${this.id}`, this.cell, this.generationTimer, this.generationDuration);
 		} else {
 			document.getElementById(`cell_progress_${this.id}`)?.remove();
 		}
@@ -106,6 +106,7 @@ export class GeneratorFactory extends Factory {
 		document.getElementById(`cell_progress_${this.id}`)?.remove();
 		document.getElementById(`cell_icon_${this.id}`)?.remove();
 		document.getElementById(`cell_stars_${this.id}`)?.remove();
+		document.getElementById(`cell_push_arrow_${this.id}`)?.remove();
 	}
 
 	/**
@@ -134,6 +135,8 @@ export class GeneratorFactory extends Factory {
                 ${this.icon} Generator ${levelMarkup}
             </div>
             <div class="tray-divider"></div>
+            <button onclick="event.stopPropagation();window.game.selectedCell.rotateStructure(1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
+            <button onclick="event.stopPropagation();window.game.selectedCell.rotateStructure(-1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
             <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">${s}</div>
             <div class="spacer-right"></div>
             ${graphics.getFactoryDemolishButtonHTML(economy, this)}
@@ -143,6 +146,7 @@ export class GeneratorFactory extends Factory {
 	public override serialize(): JsonObject {
 		return {
 			...super.serialize(),
+			pushOrientation: this.pushOrientation,
 			generationTimer: this.generationTimer,
 			slot: this.slot.serialize(),
 		};
@@ -150,6 +154,7 @@ export class GeneratorFactory extends Factory {
 
 	public override load(data: JsonObject): void {
 		super.load(data);
+		this.pushOrientation = tryNumber(data.pushOrientation) ?? 5;
 		this.generationTimer = tryNumber(data.generationTimer) ?? 0;
 		this.slot.load(tryObject(data.slot) ?? {});
 	}

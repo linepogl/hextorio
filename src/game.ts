@@ -1,10 +1,10 @@
+import type { HexCell } from './hexCell';
 import { tryObject } from './_';
 import { initializeAmbientMusic } from './ambientMusic';
 import { Economy } from './economy';
 import { GeneratorFactory } from './factories/GeneratorFactory';
 import { Graphics } from './graphics';
 import { HexBoard } from './hexBoard';
-import type { HexCell } from './hexCell';
 
 export class Game {
 	public readonly board: HexBoard;

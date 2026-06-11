@@ -1,14 +1,16 @@
 // factories/StorageFactory.ts
 
-import { type JsonObject, tryArray, tryObject } from '../_';
+import type { JsonObject } from '../_';
 import type { Ball, BallMove } from '../ball';
 import type { Economy } from '../economy';
 import type { Graphics } from '../graphics';
 import type { HexBoard } from '../hexBoard';
 import type { HexCell } from '../hexCell';
-import { Icons } from '../icons';
 import type { TechnologyId } from '../technologies';
-import { Factory, type FactoryType, Slot } from './_factory';
+import type { FactoryType } from './_factory';
+import { tryArray, tryObject } from '../_';
+import { Icons } from '../icons';
+import { Factory, Slot } from './_factory';
 
 export class StorageFactory extends Factory {
 	public override readonly type: FactoryType = 'storage';
@@ -40,7 +42,7 @@ export class StorageFactory extends Factory {
 		return this.slots;
 	}
 	public override ensureSlots() {
-		while (this.slots.length < this.capacity) this.slots.push(new Slot(this));
+		while (this.slots.length < this.capacity) this.slots.push(new Slot(this, false));
 		while (this.slots.length > this.capacity) this.slots.pop();
 	}
 	public override *calculateMoves(_board: HexBoard): Iterable<BallMove> {}

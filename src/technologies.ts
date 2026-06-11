@@ -46,8 +46,8 @@ export interface Technology {
 	icon: string;
 	cost: number;
 	researchTime: number;
-	requirements: TechnologyId[];
-	specs: string[];
+	requirements: ReadonlyArray<TechnologyId>;
+	specs: ReadonlyArray<string>;
 }
 
 export const TECHNOLOGIES: Record<TechnologyId, Technology> = {

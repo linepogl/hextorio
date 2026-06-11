@@ -1,9 +1,10 @@
-import { type JsonObject, tryArray, tryObject, tryString } from './_';
+import type { JsonObject } from './_';
 import type { Ball, BallId, BallMove } from './ball';
 import type { Economy } from './economy';
 import type { FactoryType } from './factories/_factory';
-import { Factory } from './factories/_factory';
 import type { Graphics } from './graphics';
+import { tryArray, tryObject, tryString } from './_';
+import { Factory } from './factories/_factory';
 import { HEX_SIZE, HexCell } from './hexCell';
 
 export class HexBoard {
@@ -19,7 +20,7 @@ export class HexBoard {
 				if (Math.abs(y) <= N && Math.abs(x) <= N && Math.abs(z) <= N) {
 					if (this.isOuterTip(x, y, z)) continue;
 					const sector = this.getHalfCellSector(q, r, x, y, z);
-					this.cells.set(`hex_${q}_${r}`, new HexCell(q, r, sector !== -1 ? 'half-cell' : 'playable', sector));
+					this.cells.set(`hex_${q}_${r}`, new HexCell(q, r, sector !== -1 ? 'half-cell' : 'playable'));
 				}
 			}
 		}

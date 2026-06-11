@@ -1,11 +1,14 @@
 import type { JsonObject } from './_';
-import { tryArray, tryNumber } from './_';
-import { DEFAULT_ACQUIRED_TECHS, TECHNOLOGIES, type TechnologyId, tryTechnologyId } from './technologies';
+import type { RecipeId } from './recipes';
+import type { TechnologyId } from './technologies';
+import { tryArray, tryNumber, tryString } from './_';
+import { DEFAULT_ACQUIRED_TECHS, TECHNOLOGIES, tryTechnologyId } from './technologies';
 
 export class Economy {
 	private energy: number = 0;
 	private knowledge: number = 0;
 	private acquiredTechs: Set<TechnologyId> = new Set(DEFAULT_ACQUIRED_TECHS);
+	private acquiredRecipes: Set<RecipeId> = new Set();
 	private researchingTech: TechnologyId | null = null;
 	private researchTimer: number = 0;
 
@@ -27,6 +30,14 @@ export class Economy {
 	}
 	public getKnowledge(): number {
 		return this.knowledge;
+	}
+
+	public hasAcquiredRecipe(id: RecipeId): boolean {
+		return this.acquiredRecipes.has(id);
+	}
+
+	public acquireRecipe(id: RecipeId): void {
+		this.acquiredRecipes.add(id);
 	}
 
 	public isTechnologyAcquired(tech: TechnologyId): boolean {
@@ -80,6 +91,7 @@ export class Economy {
 			energy: this.energy,
 			knowledge: this.knowledge,
 			acquiredTechs: Array.from(this.acquiredTechs),
+			acquiredRecipes: Array.from(this.acquiredRecipes),
 			researchingTech: this.researchingTech,
 			researchTimer: this.researchTimer,
 		};
@@ -94,5 +106,6 @@ export class Economy {
 			...(tryArray(data.acquiredTechs) ?? []).map(d => tryTechnologyId(d)).filter(x => x !== undefined),
 			...DEFAULT_ACQUIRED_TECHS,
 		]);
+		this.acquiredRecipes = new Set((tryArray(data.acquiredRecipes) ?? []).map(d => tryString(d)).filter(x => x !== undefined));
 	}
 }

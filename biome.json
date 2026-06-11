@@ -17,7 +17,13 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"recommended": true,
+			"style": {
+				"useImportType": {
+					"level": "error",
+					"options": { "style": "separatedType" }
+				}
+			}
 		}
 	},
 	"javascript": {
@@ -30,7 +36,12 @@
 		"enabled": true,
 		"actions": {
 			"source": {
-				"organizeImports": "on"
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": [{ "type": true }, { "type": false }]
+					}
+				}
 			}
 		}
 	}

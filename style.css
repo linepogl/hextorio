@@ -338,20 +338,33 @@ body {
 }
 
 /* Ball Resource Tiers */
-.resource-ball.lvl-0 {
+.lvl-0 {
 	fill: #88c0d0;
+	background: #88c0d0;
 }
-.resource-ball.lvl-1 {
+.lvl-1 {
 	fill: #a3be8c;
+	background: #a3be8c;
 }
-.resource-ball.lvl-2 {
+.lvl-2 {
 	fill: #ebcb8b;
+	background: #ebcb8b;
 }
-.resource-ball.lvl-3 {
+.lvl-3 {
 	fill: #d08770;
+	background: #d08770;
 }
-.resource-ball.lvl-4 {
+.lvl-4 {
 	fill: #b48ead;
+	background: #b48ead;
+}
+.lvl-5 {
+	fill: #bf616a;
+	background: #bf616a;
+}
+.lvl-6 {
+	fill: #e5c07b;
+	background: #e5c07b;
 }
 
 /* --- Generator Spawn Animation --- */
@@ -413,16 +426,14 @@ body {
 		filter: brightness(1);
 	}
 	100% {
-		r: 0;
+		r: 1px;
 		opacity: 0;
-		filter: brightness(0.3);
+		filter: brightness(0.1);
 	}
 }
 .anim-transfer-absorb {
-	/* The transition on cx/cy handles the movement (500ms total)
-       This animation handles the shrink/fade effect, delayed to start at 250ms (halfway through the 500ms transfer) */
-	animation: absorb-shrink-fade 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-	animation-delay: 0.25s;
+	animation: absorb-shrink-fade 0.125s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+	animation-delay: 0.125s;
 }
 
 /* --- Bulletproof Container Translation for Floating Text Popups --- */
@@ -459,15 +470,10 @@ body {
 	stroke: #1a1f2b;
 	stroke-width: 0.5px;
 }
-
-/* Visual overlay elements should not block clicks to hex cells */
-.research-count-text,
-.reactor-recipe-panel,
-.storage-hole,
-[id^="research-progress-"],
-[id^="research-count-"],
-[id^="build_"] {
+.recipe-hole {
 	pointer-events: none;
+	stroke: #1a1f2b;
+	stroke-width: 0.5px;
 }
 
 /* ==========================================================================
@@ -509,6 +515,67 @@ body {
 /* ==========================================================================
    Modern Distributed Control Tray Sliders and Interactions
    ========================================================================== */
+.recipe-drawer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	background: rgba(36, 42, 54, 0.98);
+	border-top: 2px solid #4c566a;
+	z-index: 2999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 12px 40px 132px;
+	box-sizing: border-box;
+	transform: translateY(100%);
+	transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+	flex-wrap: wrap;
+}
+
+.recipe-drawer.open {
+	transform: translateY(0);
+}
+
+.recipe-visual {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 13px;
+	font-weight: normal;
+	color: #d8dee9;
+	line-height: 1;
+}
+
+.recipe-ball-dot {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 1.5px solid rgba(0, 0, 0, 0.35);
+	flex-shrink: 0;
+	display: inline-block;
+}
+
+.recipe-ball-dot--empty {
+	background: transparent;
+	border: 2px dashed #6b7490;
+}
+
+.recipe-cost {
+	font-size: 11px;
+	font-weight: bold;
+	color: #37bc9b;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.recipe-btn--locked {
+	background-color: #2e2a38;
+	border: 1px solid #4a3f5c;
+}
+
 .tray {
 	position: fixed;
 	bottom: 0;
@@ -668,6 +735,24 @@ body {
 .tray-action-btn:hover:not(:disabled) {
 	transform: translateY(-2px);
 	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.recipe-drawer .tray-action-btn {
+	flex-direction: column;
+	justify-content: center;
+	height: 60px;
+	padding: 0 24px;
+	gap: 3px;
+	background-color: #3b4252;
+}
+
+.recipe-drawer .tray-action-btn:hover:not(:disabled) {
+	background-color: #434c5e;
+}
+
+.recipe-drawer .tray-action-btn.active {
+	background-color: #4c566a;
+	outline: 2px solid #88c0d0;
 }
 .tray-action-btn:active:not(:disabled) {
 	transform: translateY(1px);
@@ -1186,33 +1271,6 @@ body {
 	padding: 12px;
 	background-color: #3b4252;
 	border-radius: 6px;
-}
-
-.research-status-label {
-	color: #88c0d0;
-	font-weight: bold;
-	font-size: 12px;
-}
-
-.research-progress-bar {
-	width: 100%;
-	height: 12px;
-	background-color: #2e3440;
-	border-radius: 6px;
-	overflow: hidden;
-	border: 1px solid #4c566a;
-}
-
-.research-progress-fill {
-	height: 100%;
-	background: linear-gradient(90deg, #88c0d0, #a3be8c);
-	transition: width 0.3s ease;
-}
-
-.research-progress-text {
-	color: #d8dee9;
-	font-size: 10px;
-	text-align: center;
 }
 
 .research-accumulation {
