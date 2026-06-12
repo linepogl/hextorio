@@ -48,9 +48,11 @@ export function toggleRecipeDrawer(factory: ReactorFactory, economy: Economy, gr
 		const btn = document.createElement('button');
 		btn.type = 'button';
 		btn.className = `tray-action-btn${factory.activeRecipeId === id ? ' active' : ''}${acquired ? '' : ' recipe-btn--locked'}`;
-		btn.innerHTML = acquired
-			? recipeVisualHTML(recipe)
-			: `${recipeVisualHTML(recipe)}<span class="recipe-cost">${Icons.knowledge} ${recipe.cost.toLocaleString()}</span>`;
+		const reactionTimeHTML = `<span class="recipe-reaction-time">${Icons.clock} ${recipe.reactionTime}</span>`;
+		const metaHTML = acquired
+			? `<span class="recipe-meta">${reactionTimeHTML}</span>`
+			: `<span class="recipe-meta"><span class="recipe-cost">${Icons.knowledge} ${recipe.cost.toLocaleString()}</span>${reactionTimeHTML}</span>`;
+		btn.innerHTML = `${recipeVisualHTML(recipe)}${metaHTML}`;
 		btn.onclick = e => {
 			e.stopPropagation();
 			if (!acquired) {

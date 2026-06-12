@@ -32,7 +32,10 @@ function nextSlotId(): FactoryId {
 export class Slot {
 	public readonly id: SlotId;
 	public ball: Ball | null = null;
-	public constructor(public readonly factory: Factory, public readonly isOverlay: boolean) {
+	public constructor(
+		public readonly factory: Factory,
+		public readonly isOverlay: boolean,
+	) {
 		this.id = nextSlotId();
 	}
 

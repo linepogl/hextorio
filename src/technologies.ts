@@ -23,7 +23,15 @@ export const TECHNOLOGY_IDS = [
 	'belt_lvl4',
 	'belt_lvl5',
 	'router_lvl1',
+	'router_lvl2',
+	'router_lvl3',
+	'router_lvl4',
+	'router_lvl5',
 	'reactor_lvl1',
+	'reactor_lvl2',
+	'reactor_lvl3',
+	'reactor_lvl4',
+	'reactor_lvl5',
 	'research_center_lvl1',
 	'research_center_lvl2',
 	'research_center_lvl3',
@@ -159,6 +167,37 @@ export const TECHNOLOGIES: Record<TechnologyId, Technology> = {
 		requirements: ['crane_lvl1'],
 		specs: ['Routes balls between directions', 'Throughput: 1 ball per tick'],
 	},
+
+
+	// line 7
+	incinerator_lvl2: {
+		id: 'incinerator_lvl2',
+		name: 'Incinerator Level 2',
+		icon: Icons.incinerator,
+		cost: 2_000,
+		researchTime: 60,
+		requirements: ['reactor_lvl1'],
+		specs: ['Faster incineration', 'Speed: 4 ticks per ball'],
+	},
+	belt_lvl2: {
+		id: 'belt_lvl2',
+		name: 'Belt Level 2',
+		icon: Icons.belt,
+		cost: 1_000,
+		researchTime: 40,
+		requirements: ['router_lvl1'],
+		specs: ['Increased throughput', 'Throughput: 2 balls per tick'],
+	},
+	crane_lvl2: {
+		id: 'crane_lvl2',
+		name: 'Crane Level 2',
+		icon: Icons.crane,
+		cost: 2_500,
+		researchTime: 40,
+		requirements: ['router_lvl1'],
+		specs: ['Increased capacity', 'Capacity: 2 balls'],
+	},
+
 
 	// line X
 	// storage_lvl4: {

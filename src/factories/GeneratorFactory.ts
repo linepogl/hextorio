@@ -45,7 +45,7 @@ export class GeneratorFactory extends Factory {
 			// Always propose a new ball. If the slot is emptied, it will be spawned
 			yield {
 				type: 'spawn',
-				ball: new Ball(0, this.slot),
+				ball: new Ball(1, this.slot),
 				from: null,
 				to: this.slot,
 				priority: 0,

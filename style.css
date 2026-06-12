@@ -338,33 +338,40 @@ body {
 }
 
 /* Ball Resource Tiers */
-.lvl-0 {
+.lvl-1 {
 	fill: #88c0d0;
 	background: #88c0d0;
-}
-.lvl-1 {
-	fill: #a3be8c;
-	background: #a3be8c;
+	color: #88c0d0;
 }
 .lvl-2 {
-	fill: #ebcb8b;
-	background: #ebcb8b;
+	fill: #a3be8c;
+	background: #a3be8c;
+	color: #a3be8c;
 }
 .lvl-3 {
-	fill: #d08770;
-	background: #d08770;
+	fill: #ebcb8b;
+	background: #ebcb8b;
+	color: #ebcb8b;
 }
 .lvl-4 {
-	fill: #b48ead;
-	background: #b48ead;
+	fill: #d08770;
+	background: #d08770;
+	color: #d08770;
 }
 .lvl-5 {
-	fill: #bf616a;
-	background: #bf616a;
+	fill: #b48ead;
+	background: #b48ead;
+	color: #b48ead;
 }
 .lvl-6 {
+	fill: #bf616a;
+	background: #bf616a;
+	color: #bf616a;
+}
+.lvl-7 {
 	fill: #e5c07b;
 	background: #e5c07b;
+	color: #e5c07b;
 }
 
 /* --- Generator Spawn Animation --- */
@@ -433,7 +440,7 @@ body {
 }
 .anim-transfer-absorb {
 	animation: absorb-shrink-fade 0.125s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-	animation-delay: 0.125s;
+	animation-delay: 0.05s;
 }
 
 /* --- Bulletproof Container Translation for Floating Text Popups --- */
@@ -474,6 +481,20 @@ body {
 	pointer-events: none;
 	stroke: #1a1f2b;
 	stroke-width: 0.5px;
+}
+
+.recipe-hole.recipe-hole--empty {
+	fill: currentColor;
+	stroke: #5a3954;
+	stroke-width: 3px;
+}
+
+.recipe-hole-x {
+	pointer-events: none;
+	stroke: #4c566a;
+	stroke-width: 1.5px;
+	stroke-linecap: round;
+	fill: none;
 }
 
 /* ==========================================================================
@@ -571,9 +592,18 @@ body {
 	gap: 2px;
 }
 
-.recipe-btn--locked {
-	background-color: #2e2a38;
-	border: 1px solid #4a3f5c;
+.recipe-meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.recipe-reaction-time {
+	font-size: 11px;
+	color: #8899aa;
+	display: flex;
+	align-items: center;
+	gap: 2px;
 }
 
 .tray {
@@ -754,6 +784,11 @@ body {
 	background-color: #4c566a;
 	outline: 2px solid #88c0d0;
 }
+
+.recipe-drawer .tray-action-btn.recipe-btn--locked {
+	background-color: #2e2a38;
+	border: 1px solid #4a3f5c;
+}
 .tray-action-btn:active:not(:disabled) {
 	transform: translateY(1px);
 	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
@@ -928,6 +963,9 @@ body {
 .cell-stars.crane {
 	fill: #24353a;
 }
+.cell-stars.reactor {
+	fill: #5a3954;
+}
 
 .cell-icon {
 	color: rgba(0, 0, 0, 0.8);
@@ -984,6 +1022,9 @@ body {
 }
 .cell-progress-ring.research {
 	stroke: #1cbac1;
+}
+.cell-progress-ring.reactor {
+	stroke: #5a3954;
 }
 
 /* Factory Statistics Display */

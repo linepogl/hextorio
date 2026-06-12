@@ -27,11 +27,11 @@ export class Ball {
 	}
 
 	public get energyYield(): number {
-		return 10 ** this.level;
+		return Math.floor(1.5 * (this.level ** 2));
 	}
 
 	public get knowledgeYield(): number {
-		return 10 ** this.level;
+		return Math.floor(1.5 * (this.level ** 2));
 	}
 
 	public burn(): void {
