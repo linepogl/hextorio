@@ -1,6 +1,7 @@
 import type { Economy } from './economy';
 import type { Graphics } from './graphics';
 import type { TechnologyId } from './technologies';
+import { formatNumber, formatSeconds } from './formatting';
 import { Icons } from './icons';
 import { TECHNOLOGIES } from './technologies';
 
@@ -129,8 +130,8 @@ export function openTechnologyModal(economy: Economy, graphics: Graphics): void 
 
 			const costEl = document.createElement('div');
 			costEl.className = 'tech-node-cost';
-			const costText = `${Icons.knowledge} ${tech.cost}`;
-			const timeText = `${Icons.clock} ${economy.getDevelopmentTimeFor(tech)}`;
+			const costText = `${Icons.knowledge} ${formatNumber(tech.cost)}`;
+			const timeText = `${Icons.clock} ${formatSeconds(economy.getDevelopmentTimeFor(tech))}`;
 			costEl.innerHTML = `${costText}${costText ? '<br/>' : ''}${timeText}`;
 			node.appendChild(costEl);
 

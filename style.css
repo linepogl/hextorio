@@ -145,7 +145,7 @@ body {
 	color: #bf616a;
 }
 
-.research-drawer {
+.development-drawer {
 	position: absolute;
 	top: 60px;
 	left: 50%;
@@ -164,7 +164,7 @@ body {
 	overflow: hidden;
 }
 
-.research-drawer-header {
+.development-drawer-header {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -174,7 +174,7 @@ body {
 	z-index: 1;
 }
 
-.research-drawer-progress-bar {
+.development-drawer-progress-bar {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -183,13 +183,13 @@ body {
 	z-index: 0;
 }
 
-.research-drawer-progress-fill {
+.development-drawer-progress-fill {
 	height: 100%;
 	background: #2e5f64;
 	transition: width 1s linear;
 }
 
-.research-drawer-label {
+.development-drawer-label {
 	font-size: 12px;
 	font-weight: bold;
 	color: #6bb8d4;
@@ -199,7 +199,7 @@ body {
 	flex: 1;
 }
 
-.research-drawer-cancel-btn {
+.development-drawer-cancel-btn {
 	background: none;
 	border: none;
 	color: #d8dee9;
@@ -213,7 +213,7 @@ body {
 	flex-shrink: 0;
 }
 
-.research-drawer-cancel-btn:hover {
+.development-drawer-cancel-btn:hover {
 	color: #bf616a;
 }
 

@@ -188,7 +188,7 @@ export class Graphics {
 		const appContainer = document.getElementById('app-container');
 		if (appContainer === null) return;
 
-		let researchDrawer = document.getElementById('research-drawer') as HTMLElement | null;
+		let researchDrawer = document.getElementById('development-drawer') as HTMLElement | null;
 
 		const developingTechId = this.economy.getDevelopingTechnology();
 		if (developingTechId !== null) {
@@ -196,27 +196,27 @@ export class Graphics {
 			if (tech !== undefined) {
 				if (researchDrawer === null) {
 					researchDrawer = document.createElement('div');
-					researchDrawer.id = 'research-drawer';
-					researchDrawer.className = 'research-drawer';
+					researchDrawer.id = 'development-drawer';
+					researchDrawer.className = 'development-drawer';
 
 					const progressBar = document.createElement('div');
-					progressBar.className = 'research-drawer-progress-bar';
+					progressBar.className = 'development-drawer-progress-bar';
 					const progressFill = document.createElement('div');
-					progressFill.className = 'research-drawer-progress-fill';
-					progressFill.id = 'research-drawer-progress-fill';
+					progressFill.className = 'development-drawer-progress-fill';
+					progressFill.id = 'development-drawer-progress-fill';
 					progressFill.style.width = '0';
 					progressBar.appendChild(progressFill);
 
 					const header = document.createElement('div');
-					header.className = 'research-drawer-header';
+					header.className = 'development-drawer-header';
 
 					const label = document.createElement('div');
-					label.className = 'research-drawer-label';
-					label.id = 'research-drawer-label';
+					label.className = 'development-drawer-label';
+					label.id = 'development-drawer-label';
 
 					const cancelBtn = document.createElement('button');
-					cancelBtn.id = 'research-drawer-cancel-btn';
-					cancelBtn.className = 'research-drawer-cancel-btn';
+					cancelBtn.id = 'development-drawer-cancel-btn';
+					cancelBtn.className = 'development-drawer-cancel-btn';
 					cancelBtn.innerHTML = Icons.cancel;
 					cancelBtn.onclick = () => {
 						const cancelledTechId = this.economy.cancelDevelopment();
@@ -238,8 +238,8 @@ export class Graphics {
 					appContainer.appendChild(researchDrawer);
 				}
 
-				const label = document.getElementById('research-drawer-label') as HTMLElement | null;
-				const progressFill = document.getElementById('research-drawer-progress-fill') as HTMLElement | null;
+				const label = document.getElementById('development-drawer-label') as HTMLElement | null;
+				const progressFill = document.getElementById('development-drawer-progress-fill') as HTMLElement | null;
 
 				if (label !== null) {
 					label.textContent = tech.name;
