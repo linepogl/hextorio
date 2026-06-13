@@ -90,7 +90,7 @@ export class HexBoard {
 			const move = moves.pop();
 			if (undefined === move) continue;
 			if (move.ball.move === null) {
-				this.tryBallMove(move, move.ball);
+				this.tryMove(move, move.ball);
 			}
 		}
 
@@ -100,30 +100,7 @@ export class HexBoard {
 		}
 	}
 
-	private tryBallMove(move: BallMove, initialBall: Ball, seen: Set<BallId> = new Set<BallId>()): boolean {
-		const nextSeen = new Set([...seen, move.ball.id]);
-		const blockingSlot = move.to ?? move.conditionOn;
-		if (null !== blockingSlot) {
-			const blockingBall = blockingSlot.ball;
-			if (null !== blockingBall) {
-				if (!seen.has(blockingBall.id)) {
-					if (blockingBall.move !== null) {
-						return false;
-					} // the blocking ball has already moved.
-					let success = false;
-					for (const blockingBallMove of blockingBall.moves) {
-						success = this.tryBallMove(blockingBallMove, initialBall, nextSeen);
-						if (success) break;
-					}
-					if (!success) {
-						return false;
-					} // impossible to move the blocking ball
-					if (blockingSlot.ball !== null && blockingSlot.ball.move !== null) {
-						return false;
-					} // some other ball has taken the slot!
-				}
-			}
-		}
+	private applyMove(move: BallMove): void {
 		if (null !== move.from) {
 			if (move.from.ball?.id === move.ball.id) {
 				move.from.ball = null;
@@ -135,6 +112,39 @@ export class HexBoard {
 		}
 		move.ball.move = move;
 
+		if (move.batch !== undefined) {
+			for (const move2 of move.batch) {
+				this.applyMove(move2);
+			}
+		}
+	}
+
+	private tryMove(move: BallMove, initialBall: Ball, seen: Set<BallId> = new Set<BallId>()): boolean {
+		const nextSeen = new Set([...seen, move.ball.id]);
+		const blockingSlot = move.to ?? move.conditionOn;
+		if (null !== blockingSlot) {
+			const blockingBall = blockingSlot.ball;
+			if (null !== blockingBall) {
+				if (!seen.has(blockingBall.id)) {
+					if (blockingBall.move !== null) {
+						return false;
+					} // the blocking ball has already moved.
+					let success = false;
+					for (const blockingBallMove of blockingBall.moves) {
+						success = this.tryMove(blockingBallMove, initialBall, nextSeen);
+						if (success) break;
+					}
+					if (!success) {
+						return false;
+					} // impossible to move the blocking ball
+					if (blockingSlot.ball !== null && blockingSlot.ball.move !== null) {
+						return false;
+					} // some other ball has taken the slot!
+				}
+			}
+		}
+
+		this.applyMove(move);
 		return true;
 	}
 

@@ -22,8 +22,8 @@ export const Icons = {
     <path d="M12 0C12 9 0 9 0 18 0 24 3 30 12 30 18 30 27 21 18 12 18 18 12 15 12 21 6 15 18 9 12 0Z"/>
   </svg>`,
 
-	router: `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9 12A3 3 0 1 1 15 12A3 3 0 1 1 9 12ZM12 1v3M12 20v3M1 12h3M20 12h3M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M5.64 18.36l2.12-2.12M16.24 7.76l2.12-2.12"/>
+	router: `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">
+    <path d="M9 20C10 16 12 12 10 9 9 8 7 7 5 8L5 10 1 6 5 2 5 4C8 5 10 6 12 6 14 6 16 5 19 4L19 2 23 6 19 10 19 8C17 7 15 8 14 9 12 12 14 16 15 20Z"/>
   </svg>`,
 
 	research: `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -84,7 +84,7 @@ export const Icons = {
     <path d="M12 6v6l4 2"/>
   </svg>`,
 
-	crane: `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 2v6M6 8L12 2L18 8M3 12h18M5 12v6M19 12v6M8 18h8"/>
+	crane: `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">
+    <path d="M5.6 8V4.8H4.8V8H5.6ZM24 8.3C24 8.4 24 8.5 24 8.6 23.9 8.7 23.7 8.8 23.6 8.8H20.4V13.1C20.9 13.6 21.2 14.4 21.2 15.1V15.6C21.2 15.8 21 16 20.8 16H20.4V16.4C21.1 16.7 21.6 17.3 21.6 18 21.6 18.9 20.9 19.6 20 19.6S18.4 18.9 18.4 18C18.4 17.8 18.6 17.6 18.8 17.6S19.2 17.8 19.2 18C19.2 18.5 19.6 18.8 20 18.8S20.8 18.4 20.8 18 20.4 17.2 20 17.2C19.8 17.2 19.6 17 19.6 16.8V16H19.2C19 16 18.8 15.8 18.8 15.6V15.1C18.8 14.4 19.1 13.6 19.6 13V8.8H10.4V23.2H14.8C15 23.2 15.2 23.3 15.2 23.6S15 24 14.8 24H10 6 3.2C3 24 2.8 23.8 2.8 23.6S3 23.2 3.2 23.2H5.6V8.8H4.8V9.2C4.8 9.5 4.6 9.6 4.4 9.6H2.4C2.2 9.6 2 9.5 2 9.2V8C.9 8 0 7.1 0 6V5.2C0 5 .2 4.8.4 4.8H2V3.6C2 3.4 2.2 3.2 2.4 3.2H4.4C4.6 3.2 4.8 3.4 4.8 3.6V4H5.7L7 .3C7 .1 7.2 0 7.4 0H8.7C8.8 0 9 .1 9 .3L10.3 4H21.6C21.8 4 21.9 4.1 22 4.3L22.6 5.6 24 8.3Z"/>
   </svg>`,
 };

@@ -79,6 +79,31 @@ export class ReactorFactory extends Factory {
 		for (let i = 0; i < recipe.input.length; i++) {
 			const slot = this.slots[i];
 			if (slot.ball === null) continue;
+
+			const batch: Array<BallMove> = [];
+			for (let j = 0; j < recipe.input[i]; j++) {
+				if (i === j) continue;
+				const slot2 = this.slots[j];
+				const ball2 = slot2.ball;
+				if (ball2 === null) continue;
+				batch.push({
+					type: 'implode',
+					from: slot2,
+					to: null,
+					ball: ball2,
+					priority: 0,
+					conditionOn: this.outSlot,
+				});
+			}
+			batch.push({
+				type: 'spawn',
+				from: null,
+				to: this.outSlot,
+				ball: new Ball(recipe.output, this.outSlot),
+				priority: 0,
+				conditionOn: null,
+			});
+
 			yield {
 				type: 'implode',
 				from: slot,
@@ -86,16 +111,9 @@ export class ReactorFactory extends Factory {
 				ball: slot.ball,
 				priority: 0,
 				conditionOn: this.outSlot,
+				batch: batch,
 			};
 		}
-		yield {
-			type: 'spawn',
-			from: null,
-			to: this.outSlot,
-			ball: new Ball(recipe.output, this.outSlot),
-			priority: 0,
-			conditionOn: null,
-		};
 	}
 
 	public override tick(_economy: Economy, _graphics: Graphics): void {

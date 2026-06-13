@@ -43,19 +43,15 @@ export class Ball {
 	}
 
 	public incinerateManually(economy: Economy, graphics: Graphics): void {
-		if (this.slot.ball !== this) {
-			console.log(`Ball ${this.id} (${JSON.stringify(this.move?.type)}) was clicked but no longer exists in the simulation`);
-			return;
-		} // Check if the ball still exists to prevent double-clicking
+		// Check if the ball still exists to prevent double-clicking
+		if (this.slot.ball !== this) return;
 		// Instantly delete the clicked ball from the active simulation inventory array
 		this.slot.ball = null;
 
 		const circleElement = document.getElementById(`ball_${this.id}`) as SVGCircleElement | null;
 		if (null === circleElement) return;
 
-		// Calculate yield matching the Incinerator equations (10^level)
-		const directClickYield = 10 ** this.level;
-		economy.addEnergy(directClickYield);
+		economy.addEnergy(this.energyYield);
 		graphics.refreshEconomyHUD();
 
 		// Create an explosive, manual visual pop effect in place before stripping the node
@@ -66,7 +62,7 @@ export class Ball {
 		}, 500);
 		const currentCx = parseFloat(circleElement.getAttribute('cx') ?? '0');
 		const currentCy = parseFloat(circleElement.getAttribute('cy') ?? '0');
-		graphics.displayFloatingText(Icons.energy, directClickYield, currentCx, currentCy);
+		graphics.displayFloatingText(Icons.energy, this.energyYield, currentCx, currentCy);
 
 		this.slot.factory.manualReset();
 		this.slot.factory.renderVisualOverlay(graphics);
@@ -95,4 +91,5 @@ export interface BallMove {
 	readonly to: null | Slot;
 	readonly priority: number;
 	readonly conditionOn: null | Slot;
+	readonly batch?: BallMove[];
 }

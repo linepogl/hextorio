@@ -156,7 +156,7 @@ export const TECHNOLOGIES: Record<TechnologyId, Technology> = {
 		cost: 100,
 		researchTime: 30,
 		requirements: ['incinerator_lvl1', 'storage_lvl3'],
-		specs: ['Fuses balls into higher levels'],
+		specs: ['Fuses balls into higher levels', 'Capacity: 3 balls'],
 	},
 	router_lvl1: {
 		id: 'router_lvl1',
@@ -198,6 +198,36 @@ export const TECHNOLOGIES: Record<TechnologyId, Technology> = {
 		specs: ['Increased capacity', 'Capacity: 2 balls'],
 	},
 
+	// line 8
+	research_center_lvl2: {
+		id: 'research_center_lvl2',
+		name: 'Research Center Level 2',
+		icon: Icons.research,
+		cost: 3_000,
+		researchTime: 120,
+		requirements: ['incinerator_lvl2'],
+		specs: ['Faster research', '80% research time'],
+	},
+	router_lvl2: {
+		id: 'router_lvl2',
+		name: 'Router Level 2',
+		icon: Icons.router,
+		cost: 5_000,
+		researchTime: 120,
+		requirements: ['belt_lvl2', 'crane_lvl2'],
+		specs: ['Routes balls between directions', 'Throughput: 2 balls per tick'],
+	},
+
+	// line 9
+	reactor_lvl2: {
+		id: 'reactor_lvl2',
+		name: 'Reactor Level 2',
+		icon: Icons.reactor,
+		cost: 100,
+		researchTime: 30,
+		requirements: ['research_center_lvl2', 'router_lvl2'],
+		specs: ['Fuses balls into higher levels', 'Capacity: 3 balls'],
+	},
 
 	// line X
 	// storage_lvl4: {
