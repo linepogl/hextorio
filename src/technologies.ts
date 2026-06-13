@@ -168,7 +168,6 @@ export const TECHNOLOGIES: Record<TechnologyId, Technology> = {
 		specs: ['Routes balls between directions', 'Throughput: 1 ball per tick'],
 	},
 
-
 	// line 7
 	incinerator_lvl2: {
 		id: 'incinerator_lvl2',

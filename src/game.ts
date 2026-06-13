@@ -52,7 +52,7 @@ export class Game {
 			this.economy.tick();
 			this.graphics.tick();
 			this.saveGameState();
-			return;
+			// return;
 		}
 		requestAnimationFrame(ts => this.gameLoop(ts));
 	}

@@ -142,15 +142,16 @@ export class EmptyFactory extends Factory {
 		playCancelConstructionSound();
 	}
 
-	public startDemolition(cell: HexCell, originalFactory: Factory, economy: Economy, graphics: Graphics): void {
+	public startDemolition(cell: HexCell, economy: Economy, graphics: Graphics): void {
+		const originalFactory = this.cell.factory;
+
 		// Immediately incinerate all balls and refund their value
 		let ballsRefund = 0;
 		for (const slot of originalFactory.getSlots()) {
 			if (null === slot.ball) continue;
-			ballsRefund += 10 ** slot.ball.level;
-			graphics.cleanupBallVisuals(slot.ball.id);
+			ballsRefund += slot.ball.energyYield;
+			slot.ball.cleanupBallVisuals();
 		}
-
 		if (ballsRefund > 0) {
 			graphics.displayFloatingText(Icons.energy, ballsRefund, cell.x, cell.y);
 			economy.addEnergy(ballsRefund);
@@ -159,6 +160,7 @@ export class EmptyFactory extends Factory {
 
 		originalFactory.cleanupVisualOverlay();
 
+		this.cell.factory = this;
 		this.demolishing = { refund: originalFactory.totalCost };
 		this.timer = 0;
 

@@ -93,26 +93,25 @@ export class ReactorFactory extends Factory {
 					ball: ball2,
 					priority: 0,
 					conditionOn: this.outSlot,
+					batch: [
+						{
+							type: 'spawn',
+							from: null,
+							to: this.outSlot,
+							ball: new Ball(recipe.output, this.outSlot),
+							priority: 0,
+							conditionOn: null,
+						},
+					],
 				});
 			}
-			batch.push({
-				type: 'spawn',
-				from: null,
-				to: this.outSlot,
-				ball: new Ball(recipe.output, this.outSlot),
-				priority: 0,
-				conditionOn: null,
-			});
 
-			yield {
-				type: 'implode',
-				from: slot,
-				to: null,
-				ball: slot.ball,
-				priority: 0,
-				conditionOn: this.outSlot,
-				batch: batch,
-			};
+			for (const move of batch) {
+				yield {
+					...move,
+					batch: [...(move.batch ?? []), ...batch],
+				};
+			}
 		}
 	}
 

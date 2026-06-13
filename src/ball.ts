@@ -27,11 +27,11 @@ export class Ball {
 	}
 
 	public get energyYield(): number {
-		return Math.floor(1.5 * (this.level ** 2));
+		return Math.floor(1.5 * this.level ** 2);
 	}
 
 	public get knowledgeYield(): number {
-		return Math.floor(1.5 * (this.level ** 2));
+		return Math.floor(1.5 * this.level ** 2);
 	}
 
 	public burn(): void {
@@ -40,6 +40,10 @@ export class Ball {
 			ballElement.classList.add('anim-incinerate');
 			setTimeout(() => ballElement.remove(), 500);
 		}
+	}
+
+	public cleanupBallVisuals(): void {
+		document.getElementById(`ball_${this.id}`)?.remove();
 	}
 
 	public incinerateManually(economy: Economy, graphics: Graphics): void {

@@ -32,9 +32,9 @@ export class HexCell {
 		for (const slot of this.factory.getSlots()) {
 			const ball = slot.ball;
 			if (ball === null) continue;
-			totalEnergy += 10 ** ball.level;
+			totalEnergy += ball.energyYield;
 			slot.ball = null;
-			graphics.cleanupBallVisuals(ball.id);
+			ball.cleanupBallVisuals();
 		}
 		if (totalEnergy === 0) return;
 		graphics.refreshCellVisualState(this);
@@ -60,10 +60,7 @@ export class HexCell {
 
 	public startDemolition(economy: Economy, graphics: Graphics): void {
 		if (this.factory.type === 'empty') return;
-		const originalFactory = this.factory;
-		const emptyFactory = new EmptyFactory(this);
-		this.factory = emptyFactory;
-		emptyFactory.startDemolition(this, originalFactory, economy, graphics);
+		new EmptyFactory(this).startDemolition(this, economy, graphics);
 	}
 
 	public rotateStructure(steps: number, graphics: Graphics): void {

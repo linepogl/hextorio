@@ -23,7 +23,6 @@ export class Graphics {
 	public readonly floatingTextsLayer: SVGGElement;
 
 	private selectedCell: HexCell | null = null;
-	private readonly animatingBalls: Map<string, { elementId: string; startTime: number }> = new Map();
 	private snapshotMenuContent: string = '';
 	private snapshotEconomyHUDContent: string = '';
 	private snapshotTechnologyHUDContent: string = '';
@@ -323,15 +322,6 @@ export class Graphics {
 		if (poly === null) return;
 		const isSelected = poly.classList.contains('selected');
 		poly.setAttribute('class', `${cell.cellLayout === 'half-cell' ? 'hex-cell-half' : 'hex-cell'} ${cell.factory.type}${isSelected ? ' selected' : ''}`);
-	}
-
-	public cleanupBallVisuals(ballId: BallId): void {
-		const anim = this.animatingBalls.get(ballId);
-		if (anim !== undefined) {
-			const elem = document.getElementById(anim.elementId);
-			if (elem !== null) elem.remove();
-			this.animatingBalls.delete(ballId);
-		}
 	}
 
 	public displayFloatingText(icon: string | null, text: string | number, x: number, y: number): void {
