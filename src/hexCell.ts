@@ -2,7 +2,7 @@ import type { Economy } from './economy';
 import type { Factory, FactoryType } from './factories/_factory';
 import type { Graphics } from './graphics';
 import { playManualIncinerationSound, playRotateSound } from './ambientMusic';
-import { isOrientable } from './factories/_factory';
+import { hasPullOrientation, hasPushOrientation } from './factories/_factory';
 import { EmptyFactory } from './factories/EmptyFactory';
 import { Icons } from './icons';
 
@@ -63,11 +63,20 @@ export class HexCell {
 		new EmptyFactory(this).startDemolition(this, economy, graphics);
 	}
 
-	public rotateStructure(steps: number, graphics: Graphics): void {
-		if (!isOrientable(this.factory)) return;
+	public rotatePushOrientation(steps: number, graphics: Graphics): void {
+		if (!hasPushOrientation(this.factory)) return;
 		this.factory.pushOrientation = (this.factory.pushOrientation + steps + 6) % 6;
-		graphics.refreshCellVisualState(this);
 		this.factory.renderVisualOverlay(graphics);
+		graphics.refreshCellVisualState(this);
+		graphics.refreshMenu();
+		playRotateSound();
+	}
+
+	public rotatePullOrientation(steps: number, graphics: Graphics): void {
+		if (!hasPullOrientation(this.factory)) return;
+		this.factory.pullOrientation = (this.factory.pullOrientation + steps + 6) % 6;
+		this.factory.renderVisualOverlay(graphics);
+		graphics.refreshCellVisualState(this);
 		graphics.refreshMenu();
 		playRotateSound();
 	}

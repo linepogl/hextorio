@@ -140,10 +140,18 @@ export abstract class Factory {
 	public abstract calculateMoves(board: HexBoard): Iterable<BallMove>;
 }
 
-export interface Orientable extends Factory {
+export interface HasPushOrientation extends Factory {
 	pushOrientation: number;
 }
 
-export function isOrientable(factory: Factory): factory is Orientable {
+export function hasPushOrientation(factory: Factory): factory is HasPushOrientation {
 	return 'pushOrientation' in factory;
+}
+
+export interface HasPullOrientation extends Factory {
+	pullOrientation: number;
+}
+
+export function hasPullOrientation(factory: Factory): factory is HasPullOrientation {
+	return 'pullOrientation' in factory;
 }

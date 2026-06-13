@@ -1,4 +1,4 @@
-import type { BallId, BallLevel } from './ball';
+import type { BallLevel } from './ball';
 import type { Economy } from './economy';
 import type { Factory } from './factories/_factory';
 import type { HexBoard } from './hexBoard';
