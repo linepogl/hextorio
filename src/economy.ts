@@ -1,6 +1,6 @@
 import type { JsonObject } from './_';
 import type { RecipeId } from './recipes';
-import type { TechnologyId } from './technologies';
+import type { Technology, TechnologyId } from './technologies';
 import { tryArray, tryNumber, tryString } from './_';
 import { DEFAULT_ACQUIRED_TECHS, TECHNOLOGIES, tryTechnologyId } from './technologies';
 
@@ -9,8 +9,8 @@ export class Economy {
 	private knowledge: number = 0;
 	private acquiredTechs: Set<TechnologyId> = new Set(DEFAULT_ACQUIRED_TECHS);
 	private acquiredRecipes: Set<RecipeId> = new Set();
-	private researchingTech: TechnologyId | null = null;
-	private researchTimer: number = 0;
+	private developingTech: TechnologyId | null = null;
+	private developmentTimer: number = 0;
 
 	public addEnergy(amount: number): void {
 		this.energy += amount;
@@ -48,26 +48,45 @@ export class Economy {
 		this.acquiredTechs.add(tech);
 	}
 
-	public startResearch(tech: TechnologyId): boolean {
-		if (this.researchingTech !== null) return false;
-		this.researchingTech = tech;
-		this.researchTimer = 0;
+	public startDevelopment(tech: TechnologyId): boolean {
+		if (this.developingTech !== null) return false;
+		this.developingTech = tech;
+		this.developmentTimer = 0;
 		return true;
 	}
 
-	public cancelResearch(): TechnologyId | null {
-		const tech = this.researchingTech;
-		this.researchingTech = null;
-		this.researchTimer = 0;
+	public cancelDevelopment(): TechnologyId | null {
+		const tech = this.developingTech;
+		this.developingTech = null;
+		this.developmentTimer = 0;
 		return tech;
 	}
 
-	public getResearchingTechnology(): TechnologyId | null {
-		return this.researchingTech;
+	public getDevelopingTechnology(): TechnologyId | null {
+		return this.developingTech;
 	}
 
-	public getResearchTimer(): number {
-		return this.researchTimer;
+	public getDevelopmentTimer(): number {
+		return this.developmentTimer;
+	}
+
+	public getDevelopmentTimeFor(tech: Technology): number {
+		return Math.ceil(tech.developmentTime * this.getDevelopmentEfficiency());
+	}
+
+	public getDevelopmentEfficiency(): number {
+		switch (true) {
+			case this.acquiredTechs.has('technology_lvl5'):
+				return 0.2;
+			case this.acquiredTechs.has('technology_lvl4'):
+				return 0.4;
+			case this.acquiredTechs.has('technology_lvl3'):
+				return 0.6;
+			case this.acquiredTechs.has('technology_lvl2'):
+				return 0.8;
+			default:
+				return 1;
+		}
 	}
 
 	public getAcquiredTechCount(): number {
@@ -75,14 +94,14 @@ export class Economy {
 	}
 
 	public tick(): void {
-		if (this.researchingTech === null) return;
-		const tech = TECHNOLOGIES[this.researchingTech];
+		if (this.developingTech === null) return;
+		const tech = TECHNOLOGIES[this.developingTech];
 		if (tech === undefined) return;
-		this.researchTimer++;
-		if (this.researchTimer >= tech.researchTime) {
-			this.acquireTechnology(this.researchingTech);
-			this.researchingTech = null;
-			this.researchTimer = 0;
+		this.developmentTimer++;
+		if (this.developmentTimer >= this.getDevelopmentTimeFor(tech)) {
+			this.acquireTechnology(this.developingTech);
+			this.developingTech = null;
+			this.developmentTimer = 0;
 		}
 	}
 
@@ -92,16 +111,16 @@ export class Economy {
 			knowledge: this.knowledge,
 			acquiredTechs: Array.from(this.acquiredTechs),
 			acquiredRecipes: Array.from(this.acquiredRecipes),
-			researchingTech: this.researchingTech,
-			researchTimer: this.researchTimer,
+			developingTech: this.developingTech,
+			developmentTimer: this.developmentTimer,
 		};
 	}
 
 	public load(data: JsonObject): void {
 		this.energy = tryNumber(data.energy) ?? 0;
 		this.knowledge = tryNumber(data.knowledge) ?? 0;
-		this.researchingTech = tryTechnologyId(data.researchingTech) ?? null;
-		this.researchTimer = tryNumber(data.researchTimer) ?? 0;
+		this.developingTech = tryTechnologyId(data.developingTech) ?? null;
+		this.developmentTimer = tryNumber(data.developmentTimer) ?? 0;
 		this.acquiredTechs = new Set([
 			...(tryArray(data.acquiredTechs) ?? []).map(d => tryTechnologyId(d)).filter(x => x !== undefined),
 			...DEFAULT_ACQUIRED_TECHS,

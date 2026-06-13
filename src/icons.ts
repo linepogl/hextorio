@@ -58,11 +58,11 @@ export const Icons = {
     <path d="M12 6 20 20H4Z"/>
   </svg>`,
 
-	energy: `<svg class="icon" viewBox="0 0 24 42" width="1em" height="1em" fill="currentColor">
+	energy: `<svg class="icon" viewBox="0 0 32 42" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="miter">
     <path d="M30.25 1.25 12.25 24.5 20.25 23.75 13.75 42.75 31.75 19.5 23.75 20.25Z"/>
   </svg>`,
 
-	knowledge: `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">
+	knowledge: `<svg class="icon" viewBox="2 0 24 24" width="1em" height="1em" fill="currentColor">
     <path d="M9 1Q11.3.6 11.3 6 10 11.3 6 20.6 4.7 23.2 14 23.2 23.3 23.2 22 20.6 18 11.3 16.6 6 16.6.6 19 1"/>
   </svg>`,
 

@@ -727,10 +727,30 @@ body {
 	background-color: #5f8a8f;
 }
 
+.btn-rotate-group {
+	display: flex;
+}
 .btn-utility-rotate:not(:disabled) {
 	background-color: #004d61;
 	font-size: 20px;
 	padding: 0 18px;
+}
+.btn-utility-rotate.btn-utility-rotate--pull:not(:disabled) {
+	background-color: #7a3200;
+}
+.btn-utility-rotate.btn-utility-rotate--pull:hover:not(:disabled) {
+	background-color: #a34400;
+}
+.btn-utility-rotate.btn-utility-rotate--pull:active:not(:disabled) {
+	background-color: #5a2500;
+}
+.btn-utility-rotate + .btn-utility-rotate {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+.btn-utility-rotate:has(+ .btn-utility-rotate) {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
 }
 .btn-utility-rotate:hover:not(:disabled) {
 	background-color: #006680;
@@ -1389,7 +1409,7 @@ body {
 }
 
 /* Research Modal Styles */
-.research-modal-overlay {
+.technology-modal-overlay {
 	position: fixed;
 	inset: 0;
 	z-index: 8000;
@@ -1400,7 +1420,7 @@ body {
 	justify-content: center;
 }
 
-.research-modal {
+.technology-modal {
 	position: absolute;
 	top: 40px;
 	bottom: 30px;
@@ -1413,7 +1433,7 @@ body {
 	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
-.research-modal-close {
+.technology-modal-close {
 	background: none;
 	border: none;
 	color: #d8dee9;
@@ -1429,7 +1449,7 @@ body {
 	transition: background-color 0.2s;
 }
 
-.research-modal-close:hover {
+.technology-modal-close:hover {
 	background-color: #3b4252;
 	color: #ebcb8b;
 }
@@ -1533,7 +1553,7 @@ body {
 	cursor: default;
 }
 
-.research-modal-header {
+.technology-modal-header {
 	position: sticky;
 	top: 0;
 	display: flex;
@@ -1543,13 +1563,13 @@ body {
 	z-index: 10;
 }
 
-.research-modal-title {
+.technology-modal-title {
 	margin: 0;
 	font-size: 18px;
 	color: #d8dee9;
 }
 
-.research-modal-close {
+.technology-modal-close {
 	background: none;
 	border: none;
 	color: #d8dee9;
@@ -1564,7 +1584,7 @@ body {
 	transition: color 0.2s;
 }
 
-.research-modal-close:hover {
+.technology-modal-close:hover {
 	color: #88c0d0;
 }
 

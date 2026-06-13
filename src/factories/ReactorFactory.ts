@@ -81,7 +81,7 @@ export class ReactorFactory extends Factory {
 			if (slot.ball === null) continue;
 
 			const batch: Array<BallMove> = [];
-			for (let j = 0; j < recipe.input[i]; j++) {
+			for (let j = 0; j < recipe.input.length; j++) {
 				if (i === j) continue;
 				const slot2 = this.slots[j];
 				const ball2 = slot2.ball;
@@ -92,26 +92,27 @@ export class ReactorFactory extends Factory {
 					to: null,
 					ball: ball2,
 					priority: 0,
-					conditionOn: this.outSlot,
-					batch: [
-						{
-							type: 'spawn',
-							from: null,
-							to: this.outSlot,
-							ball: new Ball(recipe.output, this.outSlot),
-							priority: 0,
-							conditionOn: null,
-						},
-					],
+					conditionOn: null,
 				});
 			}
+			batch.push({
+				type: 'spawn',
+				from: null,
+				to: this.outSlot,
+				ball: new Ball(recipe.output, this.outSlot),
+				priority: 0,
+				conditionOn: null,
+			});
 
-			for (const move of batch) {
-				yield {
-					...move,
-					batch: [...(move.batch ?? []), ...batch],
-				};
-			}
+			yield {
+				type: 'implode',
+				from: slot,
+				to: null,
+				ball: slot.ball,
+				priority: 0,
+				conditionOn: this.outSlot,
+				batch,
+			};
 		}
 	}
 

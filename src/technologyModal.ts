@@ -45,9 +45,9 @@ function getAvailableDependencies(techId: TechnologyId): ReadonlyArray<Technolog
 	return tech.requirements;
 }
 
-export function openResearchModal(economy: Economy, graphics: Graphics): void {
+export function openTechnologyModal(economy: Economy, graphics: Graphics): void {
 	// Prevent multiple modals
-	const existing = document.getElementById('research-modal-overlay');
+	const existing = document.getElementById('technology-modal-overlay');
 	if (existing) {
 		existing.remove();
 	}
@@ -66,19 +66,19 @@ export function openResearchModal(economy: Economy, graphics: Graphics): void {
 
 	// Create modal overlay
 	const overlay = document.createElement('div');
-	overlay.id = 'research-modal-overlay';
-	overlay.className = 'research-modal-overlay';
+	overlay.id = 'technology-modal-overlay';
+	overlay.className = 'technology-modal-overlay';
 
 	// Create modal panel
 	const modal = document.createElement('div');
-	modal.className = 'research-modal';
+	modal.className = 'technology-modal';
 
 	// Header with close button
 	const header = document.createElement('div');
-	header.className = 'research-modal-header';
+	header.className = 'technology-modal-header';
 
 	const closeBtn = document.createElement('button');
-	closeBtn.className = 'research-modal-close';
+	closeBtn.className = 'technology-modal-close';
 	closeBtn.textContent = '✕';
 	closeBtn.onclick = () => overlay.remove();
 	header.appendChild(closeBtn);
@@ -130,7 +130,7 @@ export function openResearchModal(economy: Economy, graphics: Graphics): void {
 			const costEl = document.createElement('div');
 			costEl.className = 'tech-node-cost';
 			const costText = `${Icons.knowledge} ${tech.cost}`;
-			const timeText = `${Icons.clock} ${tech.researchTime}`;
+			const timeText = `${Icons.clock} ${economy.getDevelopmentTimeFor(tech)}`;
 			costEl.innerHTML = `${costText}${costText ? '<br/>' : ''}${timeText}`;
 			node.appendChild(costEl);
 
@@ -205,7 +205,7 @@ export function openResearchModal(economy: Economy, graphics: Graphics): void {
 }
 
 export function refreshResearchModal(economy: Economy, graphics: Graphics): void {
-	const overlay = document.getElementById('research-modal-overlay');
+	const overlay = document.getElementById('technology-modal-overlay');
 	if (!overlay) return;
 
 	Object.entries(TECHNOLOGIES).forEach(([id, tech]) => {
@@ -218,8 +218,8 @@ export function refreshResearchModal(economy: Economy, graphics: Graphics): void
 		const allDepsAcquired = requiredDeps.every(depId => economy.isTechnologyAcquired(depId));
 		const isAvailable = !isAcquired && allDepsAcquired;
 		const hasEnoughKnowledge = economy.getKnowledge() >= tech.cost;
-		const isResearching = economy.getResearchingTechnology() === techId;
-		const anyTechResearching = economy.getResearchingTechnology() !== null;
+		const isResearching = economy.getDevelopingTechnology() === techId;
+		const anyTechResearching = economy.getDevelopingTechnology() !== null;
 		const canResearch = isAvailable && hasEnoughKnowledge && !anyTechResearching;
 
 		// Update classes
@@ -262,11 +262,11 @@ export function refreshResearchModal(economy: Economy, graphics: Graphics): void
 			? (e: MouseEvent) => {
 					e.stopPropagation();
 					economy.deductKnowledge(tech.cost);
-					economy.startResearch(techId);
+					economy.startDevelopment(techId);
 					graphics.refreshEconomyHUD();
 					graphics.refreshTechnologyHUD();
 					// Close the modal after starting research
-					const overlay = document.getElementById('research-modal-overlay');
+					const overlay = document.getElementById('technology-modal-overlay');
 					if (overlay) {
 						overlay.remove();
 					}

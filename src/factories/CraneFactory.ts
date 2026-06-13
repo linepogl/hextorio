@@ -137,11 +137,14 @@ export class CraneFactory extends Factory {
                 ${this.icon} Crane ${levelMarkup}
             </div>
             <div class="tray-divider"></div>
-            <button onclick="event.stopPropagation();window.game.selectedCell.rotatePushOrientation(1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
-            <button onclick="event.stopPropagation();window.game.selectedCell.rotatePushOrientation(-1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
-            <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">Pull Direction</div>
-            <button onclick="event.stopPropagation();window.game.selectedCell.rotatePullOrientation(1, window.game.selectedCell, window.game)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
-            <button onclick="event.stopPropagation();window.game.selectedCell.rotatePullOrientation(-1, window.game.selectedCell, window.game)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
+            <div class="btn-rotate-group">
+                <button onclick="event.stopPropagation();window.game.selectedCell.rotatePushOrientation(1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateLeft}</button>
+                <button onclick="event.stopPropagation();window.game.selectedCell.rotatePushOrientation(-1,window.game.graphics)" class="tray-action-btn btn-utility-rotate">${Icons.rotateRight}</button>
+            </div>
+            <div class="btn-rotate-group">
+                <button onclick="event.stopPropagation();window.game.selectedCell.rotatePullOrientation(1,window.game.graphics)" class="tray-action-btn btn-utility-rotate btn-utility-rotate--pull">${Icons.rotateLeft}</button>
+                <button onclick="event.stopPropagation();window.game.selectedCell.rotatePullOrientation(-1,window.game.graphics)" class="tray-action-btn btn-utility-rotate btn-utility-rotate--pull">${Icons.rotateRight}</button>
+            </div>
             <div style="color: #88c0d0; font-size: 12px; margin: 12px 0 8px 0;">${s}</div>
             <div class="spacer-right"></div>
             ${graphics.getFactoryDemolishButtonHTML(economy, this)}

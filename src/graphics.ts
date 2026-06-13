@@ -7,8 +7,8 @@ import type { TechnologyId } from './technologies';
 import { HEX_SIZE } from './hexCell';
 import { Icons } from './icons';
 import { closeRecipeDrawer } from './recipeDrawer';
-import { openResearchModal, refreshResearchModal } from './researchModal';
 import { TECHNOLOGIES } from './technologies';
+import { openTechnologyModal, refreshResearchModal } from './technologyModal';
 
 export class Graphics {
 	public readonly svgElement: SVGElement;
@@ -136,7 +136,7 @@ export class Graphics {
 
 		const mainHudEl = document.querySelector('.hud');
 		if (mainHudEl !== null) {
-			mainHudEl.classList.toggle('researching', this.economy.getResearchingTechnology() !== null);
+			mainHudEl.classList.toggle('researching', this.economy.getDevelopingTechnology() !== null);
 		}
 	}
 
@@ -169,11 +169,11 @@ export class Graphics {
 				const techTreeBtn = document.getElementById('tech-tree-btn');
 				if (techTreeBtn !== null) {
 					techTreeBtn.onclick = () => {
-						const existingModal = document.getElementById('research-modal-overlay');
+						const existingModal = document.getElementById('technology-modal-overlay');
 						if (existingModal !== null) {
 							existingModal.remove();
 						} else {
-							openResearchModal(this.economy, this);
+							openTechnologyModal(this.economy, this);
 						}
 					};
 				}
@@ -182,7 +182,7 @@ export class Graphics {
 
 		const mainHudEl = document.querySelector('.hud');
 		if (mainHudEl !== null) {
-			mainHudEl.classList.toggle('researching', this.economy.getResearchingTechnology() !== null);
+			mainHudEl.classList.toggle('researching', this.economy.getDevelopingTechnology() !== null);
 		}
 
 		const appContainer = document.getElementById('app-container');
@@ -190,9 +190,9 @@ export class Graphics {
 
 		let researchDrawer = document.getElementById('research-drawer') as HTMLElement | null;
 
-		const researchingTechId = this.economy.getResearchingTechnology();
-		if (researchingTechId !== null) {
-			const tech = TECHNOLOGIES[researchingTechId];
+		const developingTechId = this.economy.getDevelopingTechnology();
+		if (developingTechId !== null) {
+			const tech = TECHNOLOGIES[developingTechId];
 			if (tech !== undefined) {
 				if (researchDrawer === null) {
 					researchDrawer = document.createElement('div');
@@ -219,7 +219,7 @@ export class Graphics {
 					cancelBtn.className = 'research-drawer-cancel-btn';
 					cancelBtn.innerHTML = Icons.cancel;
 					cancelBtn.onclick = () => {
-						const cancelledTechId = this.economy.cancelResearch();
+						const cancelledTechId = this.economy.cancelDevelopment();
 						if (cancelledTechId !== null) {
 							const cancelledTech = TECHNOLOGIES[cancelledTechId];
 							if (cancelledTech !== undefined) {
@@ -246,7 +246,7 @@ export class Graphics {
 				}
 
 				if (progressFill !== null) {
-					const progressPercent = ((this.economy.getResearchTimer() + 1) / tech.researchTime) * 100;
+					const progressPercent = ((this.economy.getDevelopmentTimer() + 1) / this.economy.getDevelopmentTimeFor(tech)) * 100;
 					setTimeout(() => (progressFill.style.width = `${progressPercent}%`), 0);
 				}
 			}
